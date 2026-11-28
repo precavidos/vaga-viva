@@ -72,7 +72,7 @@ Cada arquétipo tem o seu repositório-modelo, definido em `src/main/resources/a
 1. Na página do Vaga Viva, o aluno cola a vaga, vê o plano e clica em "Criar meu repositório no GitHub".
 2. Se ainda não entrou, vai para o login do GitHub e volta para a página (`/?entrou=1`).
 3. Se o app ainda não está instalado na conta dele, a página o leva para a instalação (escolher **All repositories**, para o app enxergar o repositório que vai ser criado). A Setup URL o traz de volta (`/?instalado=1`).
-4. O Vaga Viva cria o repositório na conta do aluno, grava o plano e abre as issues das missões.
+4. O Vaga Viva cria o repositório na conta do aluno, grava o plano e abre as issues das missões. Na volta do GitHub, a página vai direto para a criação, sem mostrar de novo a leitura e o plano. Ela só os mostra de novo se a criação falhar, para exibir o erro e o botão de tentar outra vez.
 
 Enquanto o aluno entra e instala, o texto da vaga fica só no navegador dele (`sessionStorage`) e é apagado quando o repositório é criado. O token do GitHub fica na sessão do servidor, em memória, e não é gravado nem registrado no log (ADR 0003).
 

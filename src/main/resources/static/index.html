@@ -523,7 +523,9 @@ Modelo híbrido, em São Paulo.`;
 
   // The button's flip line measures the first half second; a slower answer moves to the creation panel, whose
   // line keeps counting from the same request and whose last stage turns green only when the server answers.
-  async function create(text) {
+  // `resumed`: back from GitHub, where the student already saw the reading and the plan, so the creation panel
+  // shows at once; only a failure brings the plan back, to hold the error and the button.
+  async function create(text, { resumed = false } = {}) {
     const button = $('#create-button');
     const email = $('#weekly-email').value.trim();
     const consent = $('#weekly-consent').checked;
@@ -554,7 +556,7 @@ Modelo híbrido, em São Paulo.`;
     const since = performance.now();
     VV.busy(button, 'Criando o repositório', 'flip');
     const request = sendCreate(text);
-    const early = await Promise.race([request, sleep(500).then(() => null)]);
+    const early = resumed ? null : await Promise.race([request, sleep(500).then(() => null)]);
     if (early) {
       VV.idle(button, early.status === 201);
       await settle(early);
@@ -578,7 +580,11 @@ Modelo híbrido, em São Paulo.`;
       await VV.runProgress($('#progress'), succeeded);
     } catch (outcome) {
       $('#repo-line').hidden = true;
-      if (outcome.status !== 401 && !(outcome.status === 409 && outcome.body.installUrl)) { VV.setStep(2); show('step-plan'); }
+      if (outcome.status !== 401 && !(outcome.status === 409 && outcome.body.installUrl)) {
+        // A resumed flow never drew the plan: draw it now, or leave its own error in view if it fails.
+        if (resumed && !(await start(text))) return;
+        VV.setStep(2); show('step-plan');
+      }
       await settle(outcome);
       return;
     }
@@ -700,9 +706,13 @@ Modelo híbrido, em São Paulo.`;
     $('#weekly-email').value = pending.email;
     $('#weekly-consent').checked = pending.consent;
     $('#adult').checked = pending.adult;
-    fast = true; // the student already watched the reading: go straight to the plan and the repository
-    // Only a plan on screen goes on to the repository: a failed reading or plan keeps its own error in view.
-    start(pending.text).then((planned) => { if (planned) create(pending.text); });
+    fast = true; // the student already watched the reading and the plan: straight to the repository
+    swapped = true; // no dot swap from a form the student never saw again
+    // The plan only names the missions on the ready panel; without it the panel numbers the repository's issues.
+    requestPlan(pending.text).then((outcome) => {
+      if (outcome.ok && !plan) plan = { ...outcome.body, missions: Array.isArray(outcome.body.missions) ? outcome.body.missions : [] };
+    });
+    create(pending.text, { resumed: true });
   } else {
     postingFromLink().then((text) => {
       if (text && text.trim()) {
