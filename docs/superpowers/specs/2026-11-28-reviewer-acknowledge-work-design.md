@@ -23,7 +23,7 @@ No piloto de 28/11, um tester abriu um PR que só criava o model `Patient`, e o 
 
 ### Prompt (`ReviewPrompt`)
 
-- A mensagem passa a listar título e resumo das outras missões do plano, para o LLM reconhecer um passo que as adianta. As perguntas continuam sendo só sobre a missão em foco.
+- A mensagem passa a listar título e resumo das outras missões do plano ainda não concluídas, para o LLM reconhecer um passo que as adianta. As perguntas continuam sendo só sobre a missão em foco.
 - Regra do campo `working`: descrever em fatos o que o diff mudou, sem julgar se está certo. Se a mudança adianta outra missão, citar o título dela e dizer que ainda não conta para a missão em foco. Se nenhum teste da missão em foco passa, dizer que eles ainda não passam.
 - Continuam valendo o limite de 40 palavras, a proibição de código e a de afirmar o que o diff não mostra.
 - A regra "não fale delas agora" ganha essa única exceção.
@@ -48,7 +48,7 @@ O texto que o LLM escreve de fato não é coberto por teste automatizado.
 
 - O "acertou" sai também para a missão em foco.
 - Com alguns testes passando, a reserva também cita os arquivos, antes da contagem.
-- No máximo 3 arquivos citados, depois "e mais N".
+- No máximo 3 arquivos citados, depois "e mais N"; lockfiles vão para o fim da lista.
 - Os nomes de arquivo vêm do repositório do aluno: são neutralizados, e as crases são retiradas no texto puro do painel e do e-mail.
 
 ## Pendente
