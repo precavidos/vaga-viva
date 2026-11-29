@@ -109,6 +109,21 @@ class ClaudeReviewWriterTests {
 	}
 
 	@Test
+	void namesTheOtherUnfinishedMissionsAndAsksOnlyForADescription() {
+		var done = new Mission("patients-api", "Cadastro de pacientes", "Criar a API.", 1, true, List.of());
+		var pending = new Mission("scheduling-rules", "Regras de agendamento", "Agendar consultas.", 3, true, List.of());
+		var context = new ReviewContext("t", "maria/repo", 7, "abc",
+				new StudentPlan("java-spring", "clinic-scheduling", List.of(done, PERSISTENCE, pending)), "", true,
+				List.of(failed(), new FailedTest("scheduling-rules", "naoSobrepoe", "esperava 409")), List.of());
+
+		assertThat(ReviewPrompt.user(context, PERSISTENCE, List.of(failed()), "c"))
+			.contains("- Regras de agendamento: Agendar consultas.")
+			.doesNotContain("Cadastro de pacientes");
+		assertThat(ReviewPrompt.SYSTEM).contains("descrevendo em fatos o que o diff mostra que o aluno mudou, sem julgar")
+			.doesNotContain("acertou");
+	}
+
+	@Test
 	void givesNothingWhenClaudeRefusesOrStopsEarly() {
 		responseBody = message("{\"working\": \"parcial\", \"questions\": []}", "max_tokens");
 		assertThat(writer.write(context(), PERSISTENCE, List.of(failed()), "c")).isEmpty();

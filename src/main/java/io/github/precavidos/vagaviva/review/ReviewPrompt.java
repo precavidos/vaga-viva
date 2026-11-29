@@ -1,9 +1,7 @@
 package io.github.precavidos.vagaviva.review;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 import io.github.precavidos.vagaviva.plan.Mission;
 import io.github.precavidos.vagaviva.review.ReviewContext.FailedTest;
@@ -41,8 +39,8 @@ final class ReviewPrompt {
 			- Se houver um comentário anterior seu, não o repita: avance a partir do que mudou.
 			- Escreva em português do Brasil, em segunda pessoa (você), com tom direto e encorajador.
 
-			Responda em dois campos. O comentário já mostra, fora deles, o progresso, os testes que falham e o próximo passo: não repita nada disso.
-			- working: uma ou duas frases, no máximo 40 palavras, reconhecendo só o que o diff mostra que o aluno mudou e acertou nesta missão. Nunca afirme que ele identificou, percebeu ou entendeu algo que o diff não mostra, e não antecipe neste campo o diagnóstico do que falta. Se o diff não mostra nada certo, diga em uma frase, sem elogio, que os testes desta missão ainda esperam uma mudança.
+			Responda em dois campos. O comentário já mostra, fora deles, o progresso, os testes que falham e o próximo passo: não repita nada disso, salvo o que working pede.
+			- working: uma ou duas frases, no máximo 40 palavras, descrevendo em fatos o que o diff mostra que o aluno mudou, sem julgar: não diga que está certo, correto, bom ou funcionando. Se a mudança adianta outra missão da lista, cite o título dela e diga que ainda não conta para a missão em foco. Se nenhum teste da missão em foco passa, diga que eles ainda não passam. Nunca afirme que ele identificou, percebeu ou entendeu algo que o diff não mostra, e não antecipe neste campo o diagnóstico do que falta.
 			- questions: de duas a três perguntas, cada item com uma pergunta só, de no máximo 30 palavras, sem numeração. Elas levam o aluno a descobrir sozinho o que falta, a partir do que o teste espera e do contrato.
 			- Em nenhum dos campos use títulos Markdown, listas, blocos de código, crases, @ para mencionar ninguém ou # seguido de número.
 			- Fale de conceitos com palavras comuns, nunca com a sintaxe da linguagem: não cite anotações (nada com @ na frente), nomes de métodos com parênteses, chaves, colchetes, ponto e vírgula ou sinal de igual. Escreva "a classe precisa ser reconhecida como entidade", não o nome da anotação. Escreva rotas sem chaves, como GET /patients/1.
@@ -65,11 +63,12 @@ final class ReviewPrompt {
 		}
 		lines.add("Testes que falham nesta missão:");
 		failing.forEach(test -> lines.add("- " + test.testName() + ": " + test.message()));
-		Map<String, Integer> others = otherFailures(context.failedTests(), focus);
+		List<Mission> others = unfinishedBesides(context, focus);
 		if (!others.isEmpty()) {
 			lines.add("");
-			lines.add("Outras missões do plano com testes falhando (não fale delas agora): "
-					+ String.join(", ", others.entrySet().stream().map(e -> e.getKey() + " (" + e.getValue() + ")").toList()));
+			lines.add("Outras missões do plano ainda não concluídas (só cite uma em working, se o diff a adianta; "
+					+ "as perguntas são só sobre a missão em foco):");
+			others.forEach(mission -> lines.add("- " + mission.title() + ": " + mission.summary()));
 		}
 		PreviousComment previous = lastReview(context.reviewerComments());
 		if (previous != null) {
@@ -87,12 +86,14 @@ final class ReviewPrompt {
 		return String.join("\n", lines);
 	}
 
-	private static Map<String, Integer> otherFailures(List<FailedTest> failed, Mission focus) {
-		var counts = new LinkedHashMap<String, Integer>();
-		failed.stream()
-			.filter(test -> !test.missionId().equals(focus.id()))
-			.forEach(test -> counts.merge(test.missionId(), 1, Integer::sum));
-		return counts;
+	/** The other missions of the plan with failing tests, in plan order: the ones a change may be getting ahead on. */
+	private static List<Mission> unfinishedBesides(ReviewContext context, Mission focus) {
+		return context.plan()
+			.missions()
+			.stream()
+			.filter(mission -> !mission.id().equals(focus.id()))
+			.filter(mission -> context.failedTests().stream().anyMatch(test -> test.missionId().equals(mission.id())))
+			.toList();
 	}
 
 	private static PreviousComment lastReview(List<PreviousComment> comments) {
