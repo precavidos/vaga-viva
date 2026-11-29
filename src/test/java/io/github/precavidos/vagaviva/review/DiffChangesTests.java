@@ -56,6 +56,30 @@ class DiffChangesTests {
 		assertThat(DiffChanges.changesCode(diff(JAVA, "-\treturn 0;"))).isTrue();
 	}
 
+	@Test
+	void listsOnlyTheFilesWithAChangeInDiffOrder() {
+		String diff = diff("README.md", "+nota") + diff("prisma/schema.prisma", "+model Patient {")
+				+ diff("src/a.ts", "-    return 0;", "+\treturn 0;") + diff(JAVA, "+\treturn 1;");
+
+		assertThat(DiffChanges.changedFiles(diff)).containsExactly("prisma/schema.prisma", JAVA);
+		assertThat(DiffChanges.changedFiles(null)).isEmpty();
+	}
+
+	@Test
+	void readsAPathGitQuotedBecauseOfAccents() {
+		String diff = "diff --git \"a/src/M\\303\\251dico.java\" \"b/src/M\\303\\251dico.java\"\n"
+				+ "@@ -1 +1 @@\n+class Medico {}\n";
+
+		assertThat(DiffChanges.changedFiles(diff)).containsExactly("src/Médico.java");
+	}
+
+	@Test
+	void aRenameOrABinaryFileWithoutAHunkIsNotListed() {
+		assertThat(DiffChanges.changedFiles("diff --git a/A.java b/B.java\nsimilarity index 100%\n"
+				+ "rename from A.java\nrename to B.java\ndiff --git a/logo.png b/logo.png\n"
+				+ "Binary files a/logo.png and b/logo.png differ\n")).isEmpty();
+	}
+
 	static String diff(String path, String... lines) {
 		return "diff --git a/" + path + " b/" + path + "\nindex 1..2 100644\n--- a/" + path + "\n+++ b/" + path
 				+ "\n@@ -1,3 +1,3 @@\n" + String.join("\n", lines) + "\n";

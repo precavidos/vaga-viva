@@ -1,7 +1,10 @@
 package io.github.precavidos.vagaviva.review;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -18,13 +21,21 @@ final class DiffChanges {
 
 	private static final Pattern SLASH_COMMENT = Pattern.compile("^(?://|/\\*|\\*(?:\\s|/|$)).*");
 
+	private static final Pattern OCTAL = Pattern.compile("\\\\([0-7]{3})");
+
 	private DiffChanges() {
 	}
 
 	static boolean changesCode(String diff) {
+		return !changedFiles(diff).isEmpty();
+	}
+
+	/** The files with a change worth praising, in the diff's order. */
+	static List<String> changedFiles(String diff) {
 		if (diff == null) {
-			return false;
+			return List.of();
 		}
+		var changed = new LinkedHashSet<String>();
 		String path = "";
 		boolean inHunk = false;
 		var removed = new ArrayList<String>();
@@ -32,11 +43,11 @@ final class DiffChanges {
 		for (String line : diff.lines().toList()) {
 			if (line.startsWith(FILE_START)) {
 				if (!removed.equals(added)) {
-					return true;
+					changed.add(path);
 				}
 				removed.clear();
 				added.clear();
-				path = line.substring(line.lastIndexOf(" b/") + 3);
+				path = path(line);
 				inHunk = false;
 			}
 			else if (line.startsWith("@@")) {
@@ -51,7 +62,22 @@ final class DiffChanges {
 				}
 			}
 		}
-		return !removed.equals(added);
+		if (!removed.equals(added)) {
+			changed.add(path);
+		}
+		return List.copyOf(changed);
+	}
+
+	/** The new path of a file's header line; Git quotes it and escapes its bytes when it has accents. */
+	private static String path(String header) {
+		if (!header.endsWith("\"")) {
+			return header.substring(header.lastIndexOf(" b/") + 3);
+		}
+		String quoted = header.substring(header.lastIndexOf(" \"b/") + 4, header.length() - 1);
+		// Each octal escape is one byte of the UTF-8 name.
+		String bytes = OCTAL.matcher(quoted)
+			.replaceAll(m -> Matcher.quoteReplacement(String.valueOf((char) Integer.parseInt(m.group(1), 8))));
+		return new String(bytes.getBytes(StandardCharsets.ISO_8859_1), StandardCharsets.UTF_8);
 	}
 
 	private static void keep(List<String> lines, String path, String line) {
