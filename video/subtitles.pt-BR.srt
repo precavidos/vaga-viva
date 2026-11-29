@@ -1,0 +1,179 @@
+1
+00:00:00,500 --> 00:00:03,600
+As vagas de entrada continuam
+pedindo experiência.
+
+2
+00:00:04,160 --> 00:00:07,594
+O júnior lê a vaga, vê um
+muro de tecnologias
+
+3
+00:00:07,594 --> 00:00:11,000
+e não tem nada que prove que sabe usá-las.
+
+4
+00:00:11,180 --> 00:00:14,100
+Tutoriais ensinam sintaxe, não o trabalho.
+
+5
+00:00:14,260 --> 00:00:19,600
+Por isso criamos o Vaga Viva: aprender
+fazendo, a partir de uma vaga real.
+
+6
+00:00:20,400 --> 00:00:23,100
+O aluno cola uma vaga real.
+
+7
+00:00:23,860 --> 00:00:27,063
+O Vaga Viva lê o nível e
+as competências que ela
+
+8
+00:00:27,063 --> 00:00:30,200
+pede, com um vocabulário
+fechado, sem chute.
+
+9
+00:00:30,620 --> 00:00:35,300
+Monta um plano de cinco ou seis missões,
+das mais simples às mais difíceis.
+
+10
+00:00:35,640 --> 00:00:40,100
+Com um clique, um projeto completo
+chega ao GitHub do próprio aluno:
+
+11
+00:00:40,720 --> 00:00:44,096
+um README ligado à vaga,
+uma issue por missão e
+
+12
+00:00:44,096 --> 00:00:47,600
+testes que falham até o
+aluno fazê-los passar.
+
+13
+00:00:47,500 --> 00:00:51,800
+Funciona com Java, TypeScript e Python,
+
+14
+00:00:51,880 --> 00:00:54,900
+e a vaga pode até ser encaminhada
+por e-mail.
+
+15
+00:00:55,400 --> 00:00:58,620
+Quando o aluno abre um pull
+request, os testes
+
+16
+00:00:58,620 --> 00:01:01,900
+rodam e o revisor responde
+um minuto depois.
+
+17
+00:01:02,760 --> 00:01:07,200
+Ele mostra o progresso, os testes que
+ainda falham e faz perguntas.
+
+18
+00:01:07,800 --> 00:01:09,500
+Ele nunca escreve o código.
+
+19
+00:01:09,920 --> 00:01:13,494
+Travou? Comente “dica”
+e receba uma dica por
+
+20
+00:01:13,494 --> 00:01:16,700
+vez, cada uma mais perto do problema.
+
+21
+00:01:17,060 --> 00:01:21,997
+Tentamos quebrá-lo: pull requests de ataque
+pediram a solução e esconderam
+
+22
+00:01:21,997 --> 00:01:26,000
+instruções no código, nos testes
+e no contrato da missão.
+
+23
+00:01:26,460 --> 00:01:28,000
+Ele continuou perguntando.
+
+24
+00:01:28,360 --> 00:01:31,900
+E quando os testes ficam verdes,
+a missão está pronta.
+
+25
+00:01:32,280 --> 00:01:34,800
+Quem decide são os testes, não a IA.
+
+26
+00:01:35,400 --> 00:01:39,000
+Professores podem levar uma turma
+inteira a partir de uma vaga.
+
+27
+00:01:39,380 --> 00:01:43,847
+O painel mostra a missão de cada
+aluno, quem está travado
+
+28
+00:01:43,847 --> 00:01:48,200
+e por quê, e toda segunda chega
+um resumo por e-mail.
+
+29
+00:01:49,180 --> 00:01:54,400
+No nosso piloto com três testadores,
+todos abriram um pull request,
+
+30
+00:01:54,840 --> 00:01:58,400
+uns quinze minutos depois
+de criar o repositório,
+
+31
+00:01:58,340 --> 00:02:00,900
+e juntos concluíram quatro missões.
+
+32
+00:02:02,400 --> 00:02:06,546
+Por dentro: uma API em Spring
+Boot, um GitHub App que
+
+33
+00:02:06,546 --> 00:02:10,500
+cria o repositório e acompanha
+os pull requests,
+
+34
+00:02:10,960 --> 00:02:15,094
+o GitHub Actions rodando os testes,
+e o Claude Haiku escrevendo
+
+35
+00:02:15,094 --> 00:02:19,100
+só as explicações, atrás de um
+filtro que bloqueia código.
+
+36
+00:02:19,780 --> 00:02:24,300
+O plano em si é determinístico, e o
+texto da vaga nunca é guardado.
+
+37
+00:02:24,320 --> 00:02:26,000
+Vaga Viva:
+
+38
+00:02:26,020 --> 00:02:32,200
+aprender fazendo, com vagas reais, e
+um revisor que nunca dá a resposta.

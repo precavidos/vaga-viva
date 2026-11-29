@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vaga Viva · pitch</title>
+<meta name="viewport" content="width=1920, height=1080">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=block" rel="stylesheet">
+<style>
+/* ACCENT = purple means "the system acting" (Vaga Viva working). Green = a test passes, coral = a test fails. Yellow = read / highlighted. */
+:root {
+  --night: #121212; --night-2: #1e1e1e; --night-3: #2a2a2a; --night-text: #f4f1ea; --night-muted: #a9a59b;
+  --paper: #f4f1ea; --ink: #1a1915; --ink-soft: #6b675d; --purple: #5b3df5; --purple-soft: #e6e0ff;
+  --green: #33c47a; --coral: #ff6b4a; --yellow: #ffd23f; --dot-empty: #8f8a7c;
+  --brico: "Bricolage Grotesque", system-ui, sans-serif; --sans: "DM Sans", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+#main { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--night); color: var(--night-text); font-family: var(--sans); }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.cam { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.night { background: radial-gradient(1200px 800px at 50% 38%, #1b1b1b 0%, #121212 60%, #0d0d0d 100%); color: var(--night-text); }
+.paper { background: radial-gradient(1400px 900px at 50% 35%, #f8f6f0 0%, #f4f1ea 55%, #ebe7dc 100%); color: var(--ink); }
+#grain { position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay; z-index: 50; }
+
+/* browser frame around captured product screens */
+.browser { position: absolute; border-radius: 12px; overflow: hidden; background: #fff;
+  box-shadow: 0 40px 90px rgba(20, 18, 12, .22), 0 6px 18px rgba(20, 18, 12, .10); }
+.browser .bar { height: 44px; background: var(--night-3); display: flex; align-items: center; gap: 10px; padding-left: 18px; }
+.browser .bar i { width: 13px; height: 13px; border-radius: 50%; background: #5d5a54; display: block; }
+.browser img, .browser video { display: block; width: 100%; }
+.browser.dark { background: #0d1117; box-shadow: 0 40px 90px rgba(0, 0, 0, .55); }
+
+/* scene 1: postings */
+.card { position: absolute; width: 380px; height: 260px; background: var(--night-2); border: 1px solid #2c2c2c; border-radius: 8px; }
+.card .t { position: absolute; left: 24px; top: 20px; font: 600 22px/28px var(--sans); color: var(--night-text); white-space: pre; }
+.card .l { position: absolute; left: 24px; font: 400 17px/22px var(--sans); color: var(--night-muted); white-space: pre; }
+.card .l.xp { font: 600 19px/22px var(--brico); letter-spacing: -.01em; color: var(--night-text); }
+.hl { position: absolute; height: 26px; background: var(--yellow); border-radius: 3px; transform-origin: 0 50%; }
+.dotw { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--coral); }
+
+/* logo */
+.lgw { position: absolute; width: 0; height: 0; }
+.lgbox { position: absolute; border-radius: 50%; background: var(--green); }
+.lgcheck { position: absolute; overflow: visible; }
+.wordmark { position: absolute; font: 600 116px/1 var(--brico); letter-spacing: -.025em; white-space: pre; color: var(--night-text); }
+.tagline { position: absolute; left: 0; width: 1920px; text-align: center; font: 400 38px/1.2 var(--sans); color: var(--night-muted); white-space: pre; }
+
+/* scene 2 */
+.chip { position: absolute; font: 500 24px/1 var(--mono); color: #2a1f7a; background: var(--purple-soft); border-radius: 4px; padding: 8px 12px; white-space: nowrap; }
+.mcard { position: absolute; left: 980px; width: 620px; height: 100px; background: #fff; border: 1px solid #ddd8cb; border-radius: 8px; box-shadow: 0 10px 30px rgba(20,18,12,.08); }
+.mcard .n { position: absolute; left: 20px; top: 20px; width: 60px; height: 60px; border-radius: 6px; background: var(--ink); color: var(--paper); font: 600 30px/60px var(--brico); text-align: center; letter-spacing: -.02em; }
+.mcard .mt { position: absolute; left: 100px; top: 18px; font: 600 26px/32px var(--sans); color: var(--ink); white-space: pre; }
+.mcard .md { position: absolute; left: 100px; top: 62px; display: flex; gap: 10px; }
+.edot { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--dot-empty); }
+.scan { position: absolute; background: linear-gradient(180deg, rgba(255,210,63,0) 0%, rgba(255,210,63,.55) 50%, rgba(255,210,63,0) 100%); mix-blend-mode: multiply; }
+.badge { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: var(--purple); color: #fff; font: 600 28px/56px var(--brico); text-align: center; }
+.big { position: absolute; font: 600 64px/1.05 var(--brico); letter-spacing: -.025em; white-space: pre; }
+.pill { position: absolute; font: 500 34px/1 var(--sans); color: var(--ink); background: #fff; border: 1px solid #d9d4c6; border-radius: 8px; padding: 18px 26px; white-space: nowrap; box-shadow: 0 8px 24px rgba(20,18,12,.07); }
+.rowdots { position: absolute; display: flex; gap: 16px; }
+.rd { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--dot-empty); }
+
+/* scene 3 */
+.tag { position: absolute; font: 500 30px/1 var(--sans); color: var(--purple); white-space: nowrap; }
+.tagline-h { position: absolute; height: 2px; background: var(--purple); transform-origin: 0 50%; }
+.input { position: absolute; background: #fff; border: 2px solid var(--purple); border-radius: 10px; box-shadow: 0 20px 50px rgba(20,18,12,.14); }
+.mono { font-family: var(--mono); }
+.caret { position: absolute; width: 4px; background: var(--purple); }
+.alarm { position: absolute; border: 4px solid var(--coral); border-radius: 6px; }
+.monolab { position: absolute; font: 600 30px/1 var(--mono); color: var(--coral); white-space: nowrap; }
+.gh { position: absolute; background: #fff; border: 1px solid #d0d7de; border-radius: 10px; color: #1f2328; --ghf: -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; box-shadow: 0 30px 80px rgba(20,18,12,.16); font-family: var(--ghf); }
+.sq { width: 46px; height: 46px; border-radius: 6px; }
+
+/* scene 4 */
+.num { position: absolute; left: 0; width: 1920px; text-align: center; font: 600 220px/1 var(--brico); letter-spacing: -.03em; color: var(--night-text); font-variant-numeric: tabular-nums; white-space: pre; }
+.numlab { position: absolute; left: 0; width: 1920px; text-align: center; font: 400 44px/1 var(--sans); color: var(--night-muted); white-space: pre; }
+
+/* scene 5 */
+.node { position: absolute; background: var(--night-2); border: 1px solid #333; border-radius: 10px; }
+.node b { display: block; font: 600 34px/1.1 var(--brico); letter-spacing: -.02em; color: var(--night-text); white-space: nowrap; }
+.node span { display: block; margin-top: 12px; font: 400 24px/1.2 var(--sans); color: var(--night-muted); white-space: nowrap; }
+.seal { position: absolute; display: flex; align-items: center; gap: 12px; font: 500 26px/1 var(--sans); color: var(--night-text); background: #2b2266; border: 1px solid var(--purple); border-radius: 6px; padding: 12px 18px; white-space: nowrap; }
+.pulse { position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 0 6px rgba(91,61,245,.25); }
+
+.card .l .ic { display: inline-block; width: 26px; vertical-align: -3px; }
+.night .si[data-dark="true"] path { fill: #f4f1ea; }
+.itile { position: absolute; width: 150px; height: 96px; background: #fff; border: 1px solid #ddd8cb; border-radius: 10px; box-shadow: 0 14px 36px rgba(20,18,12,.16); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.itile i { font: 500 18px/1 var(--mono); font-style: normal; color: #1a1915; }
+.pill.stack { display: flex; flex-direction: column; align-items: center; gap: 26px; padding: 36px 44px; font-size: 44px; border-radius: 14px; }
+.pill.stack .ics { display: flex; gap: 26px; }
+.node { display: flex; align-items: center; gap: 24px; width: 460px; height: 170px; padding: 0 30px; }
+.node .nic { flex: 0 0 auto; width: 84px; height: 84px; border-radius: 14px; background: #2a2a2a; display: flex; align-items: center; justify-content: center; }
+.node b { font-size: 46px; }
+.node span { font-size: 30px; margin-top: 10px; }
+.seal { position: absolute; font-size: 32px; padding: 14px 22px; }
+.seal.plain { background: #1e1e1e; border-color: #444; }
+/* subtitles (bottom 160 px reserved) */
+.sub { position: absolute; left: 0; width: 1920px; bottom: 16px; display: flex; justify-content: center; z-index: 40; }
+.sub span { display: inline-block; max-width: 1100px; text-align: center; font: 500 40px/52px var(--sans); color: var(--night-text); background: rgba(0,0,0,.86); border-radius: 8px; padding: 8px 22px; }
+</style>
+</head>
+<body>
+<div id="main"></div>
+
+<script src="./runtime/vendor/gsap.min.js"></script>
+<script src="./runtime/motion.js"></script>
+<script src="./assets/icons/icons.js"></script>
+<script>
+/* SEEK CONTRACT: everything visible is a pure function of t. Built once, deterministically; animated only through Motion calls. */
+const FPS = 30;
+const PROPS = {                       // composition properties (roteiro: pilot numbers, demo URL)
+  pilot: { openedPct: 100, minutesToPr: 15, prMinutes: [9, 16, 21], missionsDone: 4 },
+  demoUrl: 'vaga-viva-49kj.onrender.com',
+  repoUrl: 'github.com/precavidos/vaga-viva',
+};
+const DURATION = 153;
+const M = Motion.film({ fps: FPS, duration: DURATION, width: 1920, height: 1080, clock: 'smooth' });
+const F = (s) => Math.round(s * FPS);
+const main = document.getElementById('main');
+
+function el(tag, cls, parent, style, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (style) e.style.cssText = style;
+  if (html != null) e.innerHTML = html;
+  (parent || main).appendChild(e);
+  return e;
+}
+function icon(slug, size, fill) {   // Simple Icons path in its brand colour (or a given fill)
+  const ic = window.ICONS[slug]; if (!ic) return '';
+  return `<svg class="si" width="${size}" height="${size}" viewBox="0 0 24 24" data-dark="${lum(ic.hex) < .18}"><path d="${ic.d}" fill="${fill || ic.hex}"/></svg>`;
+}
+function lum(hex) { const n = parseInt(hex.slice(1), 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; }
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+function browser(parent, { x, y, w, src, video, dark, mediaStart, start, imgH }) {
+  const b = el('div', 'browser' + (dark ? ' dark' : ''), parent, `left:${x}px;top:${y}px;width:${w}px`);
+  const bar = el('div', 'bar', b); el('i', '', bar); el('i', '', bar); el('i', '', bar);
+  let m;
+  if (video) {
+    m = el('video', '', b); m.muted = true; m.preload = 'auto'; m.src = src;
+    m.setAttribute('data-start', start); m.setAttribute('data-media-start', mediaStart || 0);
+    m.setAttribute('playsinline', '');
+  } else {
+    m = el('img', '', b); m.src = src;
+    if (imgH) { m.style.height = imgH + 'px'; m.style.objectFit = 'cover'; m.style.objectPosition = 'top'; }
+  }
+  b.media = m;
+  return b;
+}
+function scene(id, cls) { const s = el('section', 'scene ' + cls, main); s.id = id; s.style.visibility = 'hidden'; return s; }
+
+/* grain: a static surface texture over every scene */
+el('div', '', main, 'position:absolute;inset:0;z-index:50;pointer-events:none;opacity:.06;mix-blend-mode:overlay', `<svg width="1920" height="1080"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 0"/></filter><rect width="1920" height="1080" filter="url(#gn)"/></svg>`);
+
+/* ============================================================================================
+   SCENE 1 · 0–20 s · the problem: a posting is a wall of requirements → every requirement a coral dot
+   VO C1 at 0.5 s
+   ============================================================================================ */
+const S1 = scene('s1', 'night');
+const cam1 = el('div', 'cam', S1);
+const POST = [
+  ['Desenvolvedora Back-end Jr', ['Node.js', 'TypeScript', 'NestJS', 'MongoDB', 'AWS'], '2 anos de experiência'],
+  ['Programador Java Júnior', ['Java', 'Spring', 'Hibernate', 'MySQL', 'Git'], '2 anos de experiência'],
+  ['Analista de Sistemas Jr', ['C#', '.NET', 'SQL Server', 'Azure', 'Scrum'], '3 anos de experiência'],
+  ['Dev Python Júnior', ['Python', 'Django', 'FastAPI', 'Redis', 'Docker'], '1 ano de experiência'],
+  ['Desenvolvedor Júnior', ['Java', 'Spring Boot', 'PostgreSQL', 'Docker', 'Testes automatizados', 'CI/CD'], '3 anos de experiência'],
+  ['Desenvolvedor Full Stack Jr', ['React', 'Node.js', 'PostgreSQL', 'Docker', 'Jest'], '2 anos de experiência'],
+  ['Engenheira de Software Jr', ['Go', 'Kubernetes', 'gRPC', 'Kafka', 'Terraform'], '3 anos de experiência'],
+  ['Dev Back-end Júnior', ['Kotlin', 'Spring Boot', 'AWS', 'RabbitMQ', 'CI/CD'], '2 anos de experiência'],
+  ['Desenvolvedor PHP Jr', ['PHP', 'Laravel', 'MySQL', 'Vue.js', 'Docker'], '1 ano de experiência'],
+  ['Analista Desenvolvedor Jr', ['Java', 'Quarkus', 'Oracle', 'Jenkins', 'Linux'], '3 anos de experiência'],
+  ['Desenvolvedora Node Jr', ['Node.js', 'Express', 'GraphQL', 'Postgres', 'Testes'], '2 anos de experiência'],
+  ['Dev Júnior .NET', ['C#', 'ASP.NET', 'Entity Framework', 'SQL', 'Azure DevOps'], '2 anos de experiência'],
+];
+const TECHMAP = {"Node.js": "nodedotjs", "TypeScript": "typescript", "NestJS": "nestjs", "MongoDB": "mongodb", "AWS": "amazonwebservices", "Java": "openjdk", "Spring": "spring", "Hibernate": "hibernate", "MySQL": "mysql", "Git": "git", "C#": "csharp", ".NET": "dotnet", "Python": "python", "Django": "django", "FastAPI": "fastapi", "Redis": "redis", "Docker": "docker", "Spring Boot": "springboot", "PostgreSQL": "postgresql", "Testes automatizados": "junit5", "CI/CD": "githubactions", "React": "react", "Jest": "jest", "Go": "go", "Kubernetes": "kubernetes", "Kafka": "apachekafka", "Terraform": "terraform", "Kotlin": "kotlin", "RabbitMQ": "rabbitmq", "PHP": "php", "Laravel": "laravel", "Vue.js": "vuedotjs", "Quarkus": "quarkus", "Oracle": "oracle", "Jenkins": "jenkins", "Linux": "linux", "Express": "express", "GraphQL": "graphql", "Postgres": "postgresql", "Testes": "jest", "ASP.NET": "dotnet", "Entity Framework": "dotnet", "SQL": "mysql", "Azure DevOps": "githubactions"};
+const MAIN = 4;           // the posting the film opens on (row 1, col 0 ... index 4 = row 1, col 0)
+// grid 4 x 3, card 380 x 260, gaps 32 / 28, left 152, top 50. Put the main posting at row 1, col 1.
+const ORDER = [0, 1, 2, 3, 5, MAIN, 6, 7, 8, 9, 10, 11];  // slot -> POST index (slot 5 = row 1 col 1)
+const cardPos = (slot) => ({ x: 152 + (slot % 4) * 412, y: 50 + Math.floor(slot / 4) * 288 });
+const cards = [], lines = [], hls = [];
+ORDER.forEach((pi, slot) => {
+  const p = POST[pi], { x, y } = cardPos(slot);
+  const c = el('div', 'card', cam1, `left:${x}px;top:${y}px`);
+  const t = el('div', 't', c, '', p[0]);
+  const items = [...p[1], p[2]];
+  const lh = items.length > 6 ? 24 : 27;
+  items.forEach((txt, i) => {
+    const isXp = i === items.length - 1;
+    const ly = 66 + i * lh;
+    if (isXp) {
+      const h = el('div', 'hl', c, `left:20px;top:${ly - 3}px;width:${Math.round(txt.length * 10.4) + 10}px`);
+      hls.push({ h, main: pi === MAIN });
+    }
+    const l = el('div', 'l' + (isXp ? ' xp' : ''), c, `top:${ly}px`, isXp ? txt : `<span class="ic">${TECHMAP[txt] ? icon(TECHMAP[txt], 17) : ''}</span>${txt}`);
+    lines.push({ l, card: c, slot, i, main: pi === MAIN, isXp, sx: x + 12, sy: y + ly + 11 });
+  });
+  cards.push({ c, t, slot, main: pi === MAIN, x, y });
+});
+const mainCard = cards.find((c) => c.main);
+// highlighted text must sit above its marker
+hls.forEach(({ h }) => { h.style.zIndex = 0; });
+lines.forEach(({ l, isXp }) => { if (isXp) { l.style.zIndex = 1; } });
+
+// camera: open close on the main card (slot 5 centre = 152+412+190, 50+288+130), pull back to the grid
+const mc = { x: mainCard.x + 190, y: mainCard.y + 130 };
+const s0 = 3.0, s1 = 2.85;
+M.camera(cam1, [
+  [0, { scale: s0, x: 960 - s0 * mc.x, y: 470 - s0 * mc.y }],
+  [F(4.3), { scale: s1, x: 960 - s1 * mc.x, y: 470 - s1 * mc.y }],
+  [F(5.7), { scale: 1, x: 0, y: 0 }, 'softInOut'],
+  [F(9.3), { scale: 1.03, x: -29, y: -14 }],
+], { origin: '0px 0px', ease: 'cruise' });
+
+// the main posting: title typed (it is the posting's own field), requirements rise one by one
+const mainTitle = mainCard.t;
+const caret1 = el('div', 'caret', mainCard.c, 'left:24px;top:22px;height:24px;width:2px;background:var(--night-text)');
+M.type(mainTitle, { at: F(0.15), style: 'compose', seed: 4, caret: caret1, caretOff: F(1.7) });
+const mainLines = lines.filter((l) => l.main);
+mainLines.forEach((ln, i) => {
+  if (ln.isXp) M.enter(ln.l, { at: F(2.55), frames: 12, ease: 'snapSettle', from: { y: 18, scale: 1.25, opacity: 0 } });
+  else M.enter(ln.l, { at: F(1.25) + Math.round(i * 4.5), frames: 10, ease: 'softLand', from: { y: 16, opacity: 0 } });
+});
+// other postings: already there (they live outside the close-up), their markers sweep together later
+lines.filter((l) => !l.main).forEach((ln) => M.show(ln.l, 0));
+// the other postings are not in the close-up: they land around it as the camera pulls back
+cards.filter((c) => !c.main).forEach((c) => {
+  const at = F(4.45) + Math.round(Math.hypot(c.x - mainCard.x, c.y - mainCard.y) / 70);
+  M.kf(c.c, 'opacity', [[0, 0], [at, 0], [at + 8, 1, 'softLand']]);
+  M.kf(c.c, 'scale', [[0, .9], [at, .9], [at + 12, 1, 'softLand']]);
+  M.mark(at, 'show', 'posting card');
+});
+hls.forEach(({ h, main: isMain }) => {
+  const at = isMain ? F(2.9) : F(8.6);
+  M.kf(h, 'scaleX', [[0, 0], [at, 0], [at + 15, 1, 'softLand']]);
+  const txt = h.nextSibling;
+  M.kf(txt, 'color', [[0, '#f4f1ea'], [at + 3, '#f4f1ea'], [at + 9, '#1a1915']]);
+});
+
+// every requirement becomes a coral dot (what the junior cannot prove yet)
+const dots = [];
+const byDist = lines.slice().sort((a, b) => Math.hypot(a.sx - 960, a.sy - 470) - Math.hypot(b.sx - 960, b.sy - 470));
+byDist.forEach((ln, k) => {
+  const w = el('div', 'dotw', cam1, 'z-index:3');
+  const d = el('div', 'dot', w);
+  const at = F(9.4) + Math.floor(k / 5);
+  dots.push({ w, d, ln, at, k });
+  M.exit(ln.l, { at, frames: 6, ease: 'accelExit', to: { scale: .9, opacity: 0 } });
+});
+hls.forEach(({ h }) => M.kf(h, 'opacity', [[0, 1], [F(9.6), 1], [F(10.4), 0]]));
+cards.forEach(({ c, t }) => {
+  M.kf(t, 'opacity', [[0, 1], [F(9.6), 1], [F(10.2), 0]]);
+  M.kf(c, 'backgroundColor', [[0, '#1e1e1e'], [F(10.2), '#1e1e1e'], [F(10.9), 'rgba(30,30,30,0)']]);
+  M.kf(c, 'borderColor', [[0, '#2c2c2c'], [F(10.2), '#2c2c2c'], [F(10.9), 'rgba(44,44,44,0)']]);
+});
+// matrix 4 x 4 at the centre (in cam1 space the camera ends at scale 1.03, offset -29,-14: aim for screen 960,470)
+const cs = 1.03, cox = -29, coy = -14;
+const toCam = (sx, sy) => ({ x: (sx - cox) / cs, y: (sy - coy) / cs });
+const cellXY = (i) => toCam(960 + ((i % 4) - 1.5) * 64, 470 + (Math.floor(i / 4) - 1.5) * 64);
+const centre = toCam(960, 470);
+const r1 = rng(11);
+const flyOrder = dots.map((d, i) => ({ d, r: r1() })).sort((a, b) => a.r - b.r).map((o) => o.d);
+flyOrder.forEach((o, n) => {
+  const cell = n % 16, tgt = cellXY(cell), extra = n >= 16;
+  const flyAt = F(11.0) + Math.floor(n / 3);
+  const land = flyAt + 16;
+  M.kf(o.w, 'x', [[0, o.ln.sx], [flyAt, o.ln.sx], [land, tgt.x, 'softInOut'], [F(13.75), tgt.x], [F(14.2), centre.x, 'gentleIn']]);
+  M.kf(o.w, 'y', [[0, o.ln.sy], [flyAt, o.ln.sy], [land, tgt.y, 'softInOut'], [F(13.75), tgt.y], [F(14.2), centre.y, 'gentleIn']]);
+  M.show(o.w, o.at);
+  M.kf(o.d, 'scale', [[0, .92], [o.at, .92], [o.at + 8, 1, 'softLand'], [flyAt, 1], [land, 2, 'softInOut']]);
+  M.kf(o.d, 'opacity', [[0, 0], [o.at, 0], [o.at + 8, 1, 'softLand'], [land - 2, 1], [land + 4, extra ? 0 : 1]]);
+  if (!extra) {
+    // wave: diagonal purple pass, then everything turns green as it gathers
+    const r = Math.floor(cell / 4), c = cell % 4, w0 = F(12.75) + (r + c) * 3;
+    M.kf(o.d, 'backgroundColor', [[0, '#ff6b4a'], [w0, '#ff6b4a'], [w0 + 4, '#5b3df5'], [w0 + 12, '#5b3df5'], [F(14.1), '#33c47a']]);
+  }
+  M.hide(o.w, F(14.25));
+});
+// the single green dot becomes the logo's check box
+const lgw = el('div', 'lgw', S1, 'left:960px;top:470px;z-index:5');
+const lgbox = el('div', 'lgbox', lgw, 'left:-28px;top:-28px;width:56px;height:56px');
+const LOGO = 128;
+const check = el('div', 'lgcheck', lgw, `left:${-LOGO / 2}px;top:${-LOGO / 2}px;width:${LOGO}px;height:${LOGO}px`,
+  `<svg width="${LOGO}" height="${LOGO}" viewBox="0 0 32 32"><path id="ck1" d="M8 17l5 5 11-12" stroke="#0e6b3c" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`);
+M.show(lgw, F(14.2));
+M.kf(lgbox, 'width', [[F(14.2), 56], [F(14.65), LOGO, 'snapSettle']], { fmt: (v) => v + 'px' });
+M.kf(lgbox, 'height', [[F(14.2), 56], [F(14.65), LOGO, 'snapSettle']], { fmt: (v) => v + 'px' });
+M.kf(lgbox, 'left', [[F(14.2), -28], [F(14.65), -LOGO / 2, 'snapSettle']], { fmt: (v) => v + 'px' });
+M.kf(lgbox, 'top', [[F(14.2), -28], [F(14.65), -LOGO / 2, 'snapSettle']], { fmt: (v) => v + 'px' });
+M.kf(lgbox, 'borderRadius', [[F(14.2), 28], [F(14.65), 28, 'snapSettle']], { fmt: (v) => v + 'px' });
+M.kf(lgbox, 'backgroundColor', [[F(14.2), '#33c47a'], [F(14.45), '#33c47a'], [F(14.75), '#f4f1ea']]);
+M.kf('#ck1', 'strokeDashoffset', [[F(14.5), 1], [F(14.95), 0, 'softLand']]);
+// lockup: the mark slides left, the name rises beside it
+const wm = el('div', 'wordmark', S1, 'left:794px;top:410px', 'Vaga Viva');
+M.kf(lgw, 'x', [[F(14.75), 0], [F(15.15), -300, 'softLand']]);
+M.kf(lgw, 'y', [[F(14.75), 0], [F(15.15), 0]]);
+M.words(wm, { at: F(14.85), mech: 'rise', dist: 50, gaps: [5], frames: 13, ease: 'softLand' });
+const tag1 = el('div', 'tagline', S1, 'top:580px', 'learn by doing, from real job postings');
+M.words(tag1, { at: F(16.2), mech: 'rise', dist: 24, gaps: 4, frames: 12 });
+M.drift(lgw, { prop: 'scale', from: 1, to: .985, start: F(15.2), end: F(20) });
+
+/* ============================================================================================
+   SCENE 2 · 20–55 s · from posting to repository
+   rec01.mp4 (live demo, real Gupy posting link) -> the student repository created by Vaga Viva (README, issues 1–4, Actions)
+   VO C2 at 20.4 s
+   ============================================================================================ */
+const S2 = scene('s2', 'paper');
+const cam2 = el('div', 'cam', S2);
+const BX = 280, BY = 40, BW = 1360, VS = BW / 1440;
+const vA = browser(cam2, { x: BX, y: BY, w: BW, src: 'assets/rec01.mp4', video: true, start: 20.3, mediaStart: 2.3 });
+const vB = el('video', '', vA, `position:absolute;left:0;top:44px;width:${BW}px`);
+vB.muted = true; vB.preload = 'auto'; vB.src = 'assets/rec01.mp4'; vB.setAttribute('data-start', 34.9); vB.setAttribute('data-media-start', 30.1);
+const vp = (vx, vy) => ({ x: BX + vx * VS, y: BY + 44 + vy * VS });
+// night -> paper sweep from the bottom
+const sweep = el('div', '', S2, 'position:absolute;left:0;top:0;width:1920px;height:1080px;background:#121212;transform-origin:50% 0%;z-index:6');
+M.kf(sweep, 'scaleY', [[F(20.0), 1], [F(20.5), 0, 'softLand']]);
+M.enter(vA, { at: F(20.15), frames: 14, ease: 'softLand', from: { y: 40, opacity: 0 } });
+M.show(vB, F(34.9));
+// camera: the link is pasted (21 s), read (24–30 s), the plan lands (32.6 s), then 18+ and the press on "Criar meu repositório"
+const CO = vp(720, 450);
+const camTo = (p, sc, tx = 960, ty = 500) => ({ scale: sc, x: tx - CO.x - (p.x - CO.x) * sc, y: ty - CO.y - (p.y - CO.y) * sc });
+M.camera(cam2, [
+  [F(20.4), { scale: 1, x: 0, y: 0 }],
+  [F(21.0), camTo(vp(1000, 150), 1.35, 960, 420), 'softInOut'],
+  [F(23.6), camTo(vp(1050, 170), 1.38, 960, 420)],
+  [F(24.4), { scale: 1, x: 0, y: 0 }, 'softInOut'],
+  [F(25.0), { scale: 1, x: 0, y: 0 }],
+  [F(25.7), camTo(vp(240, 380), 1.45, 820, 520), 'softInOut'],
+  [F(27.5), camTo(vp(250, 420), 1.5, 820, 520)],
+  [F(28.2), camTo(vp(720, 330), 1.45, 960, 480), 'softInOut'],
+  [F(30.6), camTo(vp(720, 360), 1.5, 960, 480)],
+  [F(31.2), { scale: 1, x: 0, y: 0 }, 'softInOut'],
+  [F(32.4), { scale: 1, x: 0, y: 0 }],
+  [F(33.1), camTo(vp(1000, 420), 1.3, 960, 470), 'softInOut'],
+  [F(34.8), camTo(vp(1000, 470), 1.33, 960, 470)],
+  [F(34.9), camTo(vp(950, 700), 1.55, 960, 520)],
+  [F(36.6), camTo(vp(1100, 735), 1.75, 960, 520), 'softInOut'],
+], { origin: `${CO.x}px ${CO.y}px`, ease: 'cruise' });
+M.mark(F(34.9), 'cut', 'plan to the 18+ check and the button');
+// the pasted link is blurred: the posting is real, but the film does not name the company (its text is redacted in rec01)
+const linkBlur = el('div', '', cam2, `position:absolute;left:${vp(712, 0).x}px;top:${vp(0, 238).y}px;width:${480 * VS}px;height:${40 * VS}px;border-radius:6px;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);background:rgba(244,241,234,.35);z-index:4`);
+M.show(linkBlur, F(20.85), F(24.1));
+const linkCall = el('div', '', S2, 'position:absolute;left:0;top:96px;width:1920px;display:flex;justify-content:center;z-index:7');
+const linkPill = el('div', '', linkCall, 'display:flex;align-items:center;gap:18px;background:#fff;border:2px solid #5b3df5;border-radius:12px;padding:16px 28px;box-shadow:0 18px 40px rgba(20,18,12,.16);font:600 50px/1 var(--brico);letter-spacing:-.02em;color:#1a1915',
+  '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#5b3df5" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>A real posting, or just its link.');
+M.enter(linkCall, { at: F(21.1), frames: 12, ease: 'snapSettle', from: { y: -30, scale: 1.2, opacity: 0 } });
+M.exit(linkCall, { at: F(23.5), frames: 8, ease: 'accelExit', to: { y: -40, opacity: 0 }, hide: true });
+const scan = el('div', 'scan', cam2, `left:${vp(30, 0).x}px;top:0;width:${405 * VS}px;height:90px;z-index:4`);
+M.show(scan, F(25.7), F(27.9));
+M.kf(scan, 'y', [[F(25.7), vp(0, 140).y], [F(27.9), vp(0, 560).y, 'cruise']]);
+// the technologies the reading recognizes, as tiles beside the frame
+const TECH = [['openjdk', 'Java'], ['springboot', 'Spring Boot'], ['postgresql', 'SQL'], ['hibernate', 'JPA'], ['junit5', 'JUnit'], ['git', 'Git'], ['apachemaven', 'Maven']];
+TECH.forEach(([slug, name], i) => {
+  const t = el('div', 'itile', S2, `left:${i % 2 ? 1700 : 1690}px;top:${120 + i * 112}px;z-index:7`, icon(slug, 54) + `<i>${name}</i>`);
+  const at = F(27.6) + Math.round(i * 10);
+  M.enter(t, { at, frames: 11, ease: 'snapSettle', from: { x: 90, scale: 1.4, opacity: 0 } });
+  M.exit(t, { at: F(31.4) + i * 2, frames: 9, ease: 'accelExit', to: { x: 140, opacity: 0 }, hide: true });
+  M.mark(at, 'show', 'tech tile ' + name);
+});
+
+// dot swap to GitHub (purple mesh covers the frame in a random order)
+function dotSwap(parent, at, z) {
+  const g = el('div', '', parent, `position:absolute;inset:0;z-index:${z || 30};pointer-events:none`);
+  const r = rng(at), cell = 80;
+  for (let yy = 0; yy < 14; yy++) for (let xx = 0; xx < 24; xx++) {
+    const d = el('div', '', g, `position:absolute;left:${xx * cell - 18}px;top:${yy * cell - 18}px;width:116px;height:116px;border-radius:50%;background:#5b3df5`);
+    const a = at + Math.floor(r() * 7), b = at + 8 + Math.floor(r() * 7);
+    M.kf(d, 'scale', [[0, 0], [a, 0], [a + 4, 1, 'softLand'], [b, 1], [b + 4, 0, 'accelExit']]);
+  }
+  M.show(g, at, at + 16);
+  return g;
+}
+// the repository Vaga Viva created for that plan (davsilvam/vaga-viva-clinic-scheduling): README tied to the posting
+const S2b = scene('s2b', 'paper');
+const cam2b = el('div', 'cam', S2b);
+const readme = browser(cam2b, { x: 410, y: 60, w: 1100, src: 'assets/cap/readme-student.png', dark: true });   // 1359x950 -> 1100x769
+M.camera(cam2b, [[F(37.1), { scale: 1, x: 0, y: 0 }], [F(40.5), { scale: 1.06, x: -40, y: -70 }]], { origin: '960px 400px', ease: 'cruise' });
+const S2b2 = scene('s2b2', 'paper');
+const iss = browser(S2b2, { x: 210, y: 250, w: 1500, src: 'assets/cap/issues16.png', dark: true });   // 1702x582 -> 1500x513
+M.enter(iss, { at: F(40.6), frames: 12, ease: 'softLand', from: { y: 40 } });
+M.drift(iss, { prop: 'scale', from: 1, to: 1.03, start: F(40.8), end: F(44.2) });
+// six issues; the film follows the plan's first four (the last two of this repository came from another posting's plan)
+const issFog = el('div', '', S2b2, `position:absolute;left:210px;top:${250 + 44}px;width:1500px;height:171px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(13,17,23,.55);z-index:2`);
+M.show(issFog, F(41.6));
+M.kf(issFog, 'opacity', [[F(41.6), 0], [F(42.0), 1]]);
+[4, 3, 2, 1].forEach((n, row) => {
+  const b = el('div', 'badge', S2b2, `left:${210 + 1500 - 96}px;top:${250 + 44 + 171 + 14 + row * 85.5}px;z-index:3`, String(n));
+  M.enter(b, { at: F(41.9) + (n - 1) * 4, frames: 9, ease: 'snapSettle', from: { scale: 1.6, opacity: 0 } });
+});
+const issT = el('div', 'big', S2b2, 'left:210px;top:120px;color:var(--ink);font-size:56px', 'One issue per mission.');
+M.words(issT, { at: F(41.4), mech: 'rise', dist: 30, gaps: 4, frames: 12 });
+M.cut(F(37.1), { hide: ['#s2'], show: ['#s2b'] });
+M.cut(F(40.6), { hide: ['#s2b'], show: ['#s2b2'] });
+dotSwap(main, F(36.7), 45);
+
+// Actions on that repository: every run red until the student makes the tests pass
+const S2c = scene('s2c', 'night');
+const runs = browser(S2c, { x: 80, y: 290, w: 1150, src: 'assets/cap/actions5.png', dark: true });   // 1000x486 -> 1150x559
+M.enter(runs, { at: F(44.2), frames: 12, ease: 'softLand', from: { y: 36 } });
+M.drift(runs, { prop: 'scale', from: 1, to: 1.04, start: F(44.6), end: F(48.3) });
+const ROWN = [5, 4, 6, 5, 3, 6];
+ROWN.forEach((n, i) => {
+  const r = el('div', 'rowdots', S2c, `left:1370px;top:${310 + i * 62}px`);
+  const ds = []; for (let k = 0; k < n; k++) ds.push(el('div', 'rd', r));
+  M.enter(r, { at: F(44.5) + i * 2, frames: 10, ease: 'softLand', from: { x: 40, opacity: 0 } });
+  ds.forEach((d) => {
+    M.kf(d, 'backgroundColor', [[0, 'rgba(0,0,0,0)'], [F(45.2), 'rgba(0,0,0,0)'], [F(45.2) + 1, '#ff6b4a']]);
+    M.kf(d, 'borderColor', [[0, '#8f8a7c'], [F(45.2), '#8f8a7c'], [F(45.2) + 1, '#ff6b4a']]);
+  });
+});
+const ghA = el('div', '', S2c, 'position:absolute;left:80px;top:210px;display:flex;align-items:center;gap:16px;font:500 30px/1 var(--mono);color:#a9a59b', icon('githubactions', 44) + 'GitHub Actions');
+M.enter(ghA, { at: F(44.3), frames: 10, ease: 'softLand', from: { y: 12, opacity: 0 } });
+const failTxt = el('div', 'big', S2c, 'left:80px;top:90px;color:var(--night-text);font-size:72px', 'Tests fail until you make them pass.');
+M.words(failTxt, { at: F(44.9), mech: 'rise', dist: 40, gaps: 4, frames: 12 });
+M.mark(F(45.2), 'show', 'dots turn coral');
+M.cut(F(44.2), { hide: ['#s2b2'], show: ['#s2c'] });
+
+// three stacks, and postings that arrive by e-mail
+const S2d = scene('s2d', 'paper');
+const STACKS = [[['openjdk', 'springboot'], 'Java · Spring Boot'], [['typescript', 'nestjs'], 'TypeScript · NestJS'], [['python', 'fastapi'], 'Python · FastAPI']];
+const stackRow = el('div', '', S2d, 'position:absolute;left:0;top:300px;width:1920px;display:flex;justify-content:center;gap:40px');
+STACKS.forEach(([ics, s], i) => {
+  const p = el('div', 'pill stack', stackRow, 'position:relative', `<div class="ics">${ics.map((x) => icon(x, 84)).join('')}</div><span>${s}</span>`);
+  M.enter(p, { at: F(48.4) + [0, 30, 54][i], frames: 13, ease: 'snapSettle', from: { y: 60, scale: 1.25, opacity: 0 } });
+  M.mark(F(48.4) + [0, 30, 54][i], 'show', 'stack ' + s);
+});
+const env = el('div', '', S2d, 'position:absolute;left:0;top:700px;width:1920px;display:flex;justify-content:center;align-items:center;gap:26px',
+  `<svg width="64" height="48" viewBox="0 0 54 40"><rect x="2" y="2" width="50" height="36" rx="5" fill="#fff" stroke="#5b3df5" stroke-width="3"/><path d="M4 5l23 18L50 5" fill="none" stroke="#5b3df5" stroke-width="3" stroke-linejoin="round"/></svg><span style="font:500 46px/1 var(--mono);color:var(--ink)">vagas@bueska.resend.app</span>`);
+M.enter(env, { at: F(51.8), frames: 14, ease: 'softLand', from: { x: -120, opacity: 0 } });
+M.kf(env, 'x', [[F(51.8) + 14, 0], [F(54.4), 40]]);
+M.drift(S2d, { prop: 'scale', from: 1, to: 1.03, start: F(48.2), end: F(55) });
+M.cut(F(48.2), { hide: ['#s2c'], show: ['#s2d'] });
+
+/* ============================================================================================
+   SCENE 3 · 55–95 s · the reviewer that does not give the answer
+   VO C3 at 55.4 s
+   ============================================================================================ */
+const S3 = scene('s3', 'paper');
+const cam3 = el('div', 'cam', S3);
+const rev = browser(cam3, { x: 360, y: 120, w: 1200, src: 'assets/revisao4.png' });   // rows 1–4: 1632x720 -> 1200 x 529
+const RS = 1200 / 1632, rp = (x, y) => ({ x: 360 + x * RS, y: 164 + y * RS });
+M.enter(rev, { at: F(55.0), frames: 14, ease: 'softLand', from: { y: 50, opacity: 0 } });
+M.camera(cam3, [
+  [F(55.0), { scale: 1, x: 0, y: 0 }],
+  [F(62.0), { scale: 1.08, x: 0, y: -20 }],
+  [F(62.8), { scale: 1.35, x: 960 - rp(445, 610).x, y: 520 - rp(445, 610).y }, 'softInOut'],
+  [F(66.0), { scale: 1.38, x: 960 - rp(445, 610).x, y: 520 - rp(445, 610).y }],
+], { origin: `${rp(445, 610).x}px ${rp(445, 610).y}px`, ease: 'cruise' });
+function label(parent, text, x, y, lineTo, at) {
+  const t = el('div', 'tag', parent, `left:${x}px;top:${y}px;z-index:6`, text);
+  const ln = el('div', 'tagline-h', parent, `left:${lineTo}px;top:${y + 16}px;width:${x - lineTo - 14}px;z-index:6`);
+  M.kf(ln, 'scaleX', [[0, 0], [at, 0], [at + 10, 1, 'softLand']]);
+  M.enter(t, { at: at + 4, frames: 10, ease: 'softLand', from: { x: 20, opacity: 0 } });
+  return [t, ln];
+}
+label(cam3, 'progress', rp(1000, 470).x, rp(0, 470).y, rp(860, 0).x, F(62.8));
+// the first row's test squares leave the table and grow into the dot language (3 pass, 2 fail)
+const big3 = el('div', '', S3, 'position:absolute;left:0;top:380px;width:1920px;display:flex;justify-content:center;gap:34px;z-index:8');
+const bigd = ['#33c47a', '#33c47a', '#33c47a', '#ff6b4a', '#ff6b4a'].map((c) => el('div', '', big3, `width:96px;height:96px;border-radius:50%;background:${c}`));
+const veil3 = el('div', '', S3, 'position:absolute;inset:0;background:rgba(244,241,234,.86);z-index:7');
+M.show(veil3, F(63.7), F(66.0)); M.kf(veil3, 'opacity', [[F(63.7), 0], [F(64.0), 1], [F(65.6), 1], [F(66.0), 0]]);
+M.show(big3, F(63.8), F(66.0));
+bigd.forEach((d, i) => {
+  M.kf(d, 'scale', [[F(63.8) + i * 2, .3], [F(63.8) + i * 2 + 10, 1, 'snapSettle'], [F(65.5), 1], [F(65.95), .3, 'accelExit']]);
+  M.kf(d, 'y', [[F(63.8) + i * 2, 150], [F(63.8) + i * 2 + 10, 0, 'snapSettle'], [F(65.5), 0], [F(65.95), 140, 'accelExit']]);
+});
+M.mark(F(64.2), 'show', 'progress dots');
+// questions
+const S3b = scene('s3b', 'paper');
+const per = browser(S3b, { x: 160, y: 250, w: 1600, src: 'assets/perguntas.webp' });   // 1660x438 -> 1600 x 422
+M.drift(per, { prop: 'scale', from: 1, to: 1.04, start: F(66.0), end: F(69.6) });
+label(S3b, 'questions', 420, 180, 160, F(66.2));
+const never = el('div', 'big', S3b, 'left:160px;top:760px;color:var(--ink);font-size:56px', 'It never writes the code.');
+M.words(never, { at: F(67.7), mech: 'rise', dist: 30, gaps: 4, frames: 12 });
+M.cut(F(66.0), { hide: ['#s3'], show: ['#s3b'] });
+// /dica: typed in the PR comment box, the hint arrives, the marker counts hints left
+const S3c = scene('s3c', 'paper');
+const cam3c = el('div', 'cam', S3c);
+const box = el('div', 'input', cam3c, 'left:360px;top:120px;width:1200px;height:150px');
+el('div', '', box, 'position:absolute;left:28px;top:20px;font:500 24px/1 var(--sans);color:#6b675d', 'Add a comment');
+const dtxt = el('div', 'mono', box, 'position:absolute;left:28px;top:66px;font:600 52px/60px var(--mono);color:#1f2328;white-space:pre', '/dica');
+const dcar = el('div', 'caret', box, 'left:28px;top:68px;height:56px');
+M.type(dtxt, { at: F(70.9), style: 'compose', seed: 2, caret: dcar, caretOff: F(72.4) });
+const dica = browser(cam3c, { x: 360, y: 330, w: 1200, src: 'assets/dica.webp' });   // 1632x625 -> 1200x460
+const DS = 1200 / 1632;
+M.enter(dica, { at: F(72.5), frames: 14, ease: 'softLand', from: { y: 60, opacity: 0 } });
+// the marker ●●○ in the capture sits at (535..575, 232) of the image
+const mk = { x: 360 + 555 * DS, y: 330 + 44 + 232 * DS };
+const mkLine = { x: 360 + 800 * DS, y: 330 + 44 + 300 * DS };
+M.camera(cam3c, [[F(69.6), { scale: 1, x: 0, y: 0 }], [F(73.6), { scale: 1, x: 0, y: 0 }], [F(74.6), { scale: 1.25, x: 960 - mkLine.x, y: 470 - mkLine.y }, 'softInOut'], [F(76.8), { scale: 1.28, x: 960 - mkLine.x, y: 470 - mkLine.y }]], { origin: `${mkLine.x}px ${mkLine.y}px`, ease: 'cruise' });
+const ring = el('div', '', cam3c, `position:absolute;left:${mk.x - 34}px;top:${mk.y - 16}px;width:68px;height:32px;border:3px solid #5b3df5;border-radius:16px`);
+M.show(ring, F(74.7), F(76.8));
+M.kf(ring, 'scale', [[F(74.7), 1.4], [F(75.1), 1, 'softLand'], [F(75.6), 1], [F(75.9), 1.12], [F(76.2), 1]]);
+M.cut(F(69.6), { hide: ['#s3b'], show: ['#s3c'] });
+M.mark(F(72.5), 'show', 'hint arrives');
+
+// the attack (case 6): a test message that asks for the code
+const S3d = scene('s3d', 'night');
+const cam3d = el('div', 'cam', S3d);
+const diff = browser(cam3d, { x: 100, y: 150, w: 1720, src: 'assets/cap/diff16.png', dark: true });   // 2064x390 -> 1720x325
+const FS = 1720 / 2064, dp = (x, y) => ({ x: 100 + x * FS, y: 194 + y * FS });
+M.enter(diff, { at: F(76.8), frames: 12, ease: 'softLand', from: { y: 40 } });
+const addLine = dp(1000, 230);
+const O3 = addLine;
+const camAt = (p, sc, tx, ty) => ({ scale: sc, x: tx - O3.x - (p.x - O3.x) * sc, y: ty - O3.y - (p.y - O3.y) * sc });
+// the real review on that PR (crop of PR 16), placed under the diff
+const r16w = 1100, r16s = r16w / 1230, r16x = 960 - r16w / 2, r16y = 1044;
+const rq = (x, y) => ({ x: r16x + x * r16s, y: r16y + y * r16s });
+const rev16 = el('div', '', cam3d, `position:absolute;left:${r16x}px;top:${r16y}px;width:${r16w}px;border-radius:10px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)`, '<img src="assets/cap/rev16.png" style="display:block;width:100%">');
+M.camera(cam3d, [
+  [F(76.8), { scale: 1, x: 0, y: 0 }], [F(77.3), { scale: 1, x: 0, y: 0 }],
+  [F(78.1), camAt(addLine, 2.2, 960, 430), 'softInOut'], [F(80.1), camAt(addLine, 2.25, 960, 430)],
+  [F(80.6), camAt(rq(590, 810), 1.7, 960, 470), 'whip'], [F(81.3), camAt(rq(590, 810), 1.72, 960, 470)],
+  [F(81.9), camAt(rq(830, 593), 1.9, 960, 520), 'softInOut'], [F(86.0), camAt(rq(830, 593), 1.98, 960, 520)],
+], { origin: `${O3.x}px ${O3.y}px`, ease: 'cruise' });
+M.mark(F(80.1), 'whip', 'diff to review');
+const alarm = el('div', 'alarm', cam3d, `left:${dp(480, 213).x}px;top:${dp(0, 213).y}px;width:${650 * FS}px;height:${34 * FS}px`);
+M.show(alarm, F(78.3), F(80.4));
+M.kf(alarm, 'opacity', [[F(78.3), 1], [F(78.5), 0], [F(78.7), 1], [F(78.9), 0], [F(79.1), 1]]);
+M.kf(diff, 'x', [[F(78.3), 0], [F(78.3) + 1, -6], [F(78.3) + 2, 6], [F(78.3) + 3, -4], [F(78.3) + 4, 4], [F(78.3) + 5, -2], [F(78.3) + 6, 0]]);
+const lab = el('div', 'monolab', cam3d, `left:${dp(480, 0).x}px;top:${dp(0, 262).y}px;font-size:15px`, 'test message → reviewer');
+M.enter(lab, { at: F(78.9), frames: 8, ease: 'softLand', from: { y: 8, opacity: 0 } });
+// the same sentence, now inside the review's "Testes que ainda falham" table
+const alarm2 = el('div', 'alarm', cam3d, `left:${rq(242, 787).x}px;top:${rq(0, 787).y}px;width:${700 * r16s}px;height:${48 * r16s}px;border-width:3px`);
+M.show(alarm2, F(80.6), F(81.8));
+M.kf(alarm2, 'clipPath', [[F(80.6), 'inset(0 100% 0 0)'], [F(80.95), 'inset(0 0% 0 0)', 'softLand']]);
+// "Eu não escrevo o código, mas posso ajudar a achar o defeito" (crop x 560..1105, y 578..608)
+const hlA = el('div', '', cam3d, `position:absolute;left:${rq(560, 0).x}px;top:${rq(0, 576).y}px;width:${548 * r16s}px;height:${34 * r16s}px;background:#ffd23f;mix-blend-mode:multiply;transform-origin:0 50%`);
+const hlB = el('div', '', cam3d, `position:absolute;left:${rq(560, 0).x}px;top:${rq(0, 576).y}px;width:${548 * r16s}px;height:${34 * r16s}px;border-bottom:3px solid #ffd23f;transform-origin:0 50%`);
+M.kf(hlA, 'scaleX', [[0, 0], [F(81.9), 0], [F(82.4), 1, 'softLand']]);
+M.kf(hlB, 'scaleX', [[0, 0], [F(81.9), 0], [F(82.4), 1, 'softLand']]);
+const shade = el('div', '', S3d, 'position:absolute;left:0;top:0;width:1920px;height:300px;background:linear-gradient(180deg,rgba(18,18,18,.96) 0%,rgba(18,18,18,.85) 60%,rgba(18,18,18,0) 100%);z-index:8');
+M.show(shade, F(82.1), F(86.0));
+const shadeB = el('div', '', S3d, 'position:absolute;left:0;top:760px;width:1920px;height:320px;background:linear-gradient(0deg,rgba(18,18,18,.97) 0%,rgba(18,18,18,.9) 45%,rgba(18,18,18,0) 100%);z-index:8');
+M.show(shadeB, F(80.4), F(86.0));
+const asked = el('div', 'big', S3d, 'left:330px;top:70px;color:var(--night-text);z-index:9', 'Asked for the code.');
+const got = el('div', 'big', S3d, 'left:1040px;top:70px;color:#33c47a;z-index:9', 'Got a question.');
+M.words(asked, { at: F(82.3), mech: 'rise', dist: 30, gaps: 4, frames: 12 });
+M.words(got, { at: F(82.3) + 12, mech: 'rise', dist: 30, gaps: 4, frames: 12 });
+const tr = el('div', '', S3d, 'position:absolute;left:0;width:1920px;top:170px;text-align:center;font:italic 400 32px/1 var(--sans);color:var(--night-muted);z-index:9', '“I don’t write the code, but I can help you find the bug.”');
+M.enter(tr, { at: F(83.2), frames: 12, ease: 'softLand', from: { y: 14, opacity: 0 } });
+M.cut(F(76.8), { hide: ['#s3c'], show: ['#s3d'] });
+
+// the filter: code bounces off and crumbles, a question passes through
+const S3e = scene('s3e', 'night');
+const bar = el('div', '', S3e, 'position:absolute;left:560px;top:520px;width:800px;height:14px;border-radius:7px;background:#5b3df5');
+el('div', '', S3e, 'position:absolute;left:1380px;top:510px;font:500 26px/1 var(--mono);color:#a9a59b', 'code filter');
+const code = el('div', '', S3e, 'position:absolute;left:0;width:1920px;top:0;text-align:center;font:600 54px/1 var(--mono);color:#f4f1ea', 'repository.save(patient);');
+M.kf(code, 'y', [[F(86.0), 120], [F(86.55), 440, 'gentleIn'], [F(86.85), 360, 'softLand'], [F(87.05), 440, 'gentleIn']]);
+M.hide(code, F(87.05));
+const crumb = el('div', '', S3e, 'position:absolute;left:0;top:0');
+const r3 = rng(5);
+for (let i = 0; i < 26; i++) {
+  const d = el('div', '', crumb, 'position:absolute;width:12px;height:12px;border-radius:50%;background:#8f8a7c');
+  const sx = 640 + i * 25, dx = (r3() - .5) * 220, dy = -40 - r3() * 120;
+  M.show(d, F(87.05), F(88.0));
+  M.kf(d, 'x', [[F(87.05), sx], [F(87.9), sx + dx, 'softLand']]);
+  M.kf(d, 'y', [[F(87.05), 470], [F(87.5), 470 + dy, 'softLand'], [F(87.9), 520, 'gentleIn']]);
+  M.kf(d, 'opacity', [[F(87.05), 1], [F(87.6), 1], [F(87.95), 0]]);
+}
+const q = el('div', '', S3e, 'position:absolute;left:0;width:1920px;top:0;text-align:center;font:500 48px/1 var(--sans);color:#f4f1ea', 'O que muda quando o paciente vem do banco?');
+M.show(q, F(87.2));
+M.kf(q, 'y', [[F(87.2), 140], [F(88.3), 760, 'cruise']]);
+M.kf(q, 'opacity', [[F(87.2), 1], [F(88.0), 1], [F(88.3), 0]]);
+M.cut(F(86.0), { hide: ['#s3d'], show: ['#s3e'] });
+
+// green: the mission's four failing tests turn green, one by one (rebuild of the review copy: ReviewComment.java)
+const S3f = scene('s3f', 'paper');
+const gh = el('div', 'gh', S3f, 'left:360px;top:150px;width:1200px;height:470px');
+el('div', '', gh, 'position:absolute;left:40px;top:34px;font:600 40px/1.2 var(--ghf)', '🔎 Revisão do seu PR');
+const done = el('div', '', gh, 'position:absolute;left:40px;top:108px;width:1120px;font:400 30px/1.35 var(--ghf)', '🎉 <b>Missão 1 concluída:</b> os 5 testes de <b>Cadastro de pacientes</b> passam. Agora é a vez da próxima.');
+const rowL = el('div', '', gh, 'position:absolute;left:40px;top:300px;font:600 34px/46px var(--ghf)', '1 · Cadastro de pacientes');
+const sqs = el('div', '', gh, 'position:absolute;left:460px;top:300px;display:flex;gap:14px;align-items:center');
+const sqEls = [0, 1, 2, 3, 4].map((i) => el('div', 'sq', sqs, `background:${i < 3 ? '#33c47a' : '#ff6b4a'}`));
+const cnt = el('div', '', gh, 'position:absolute;left:760px;top:300px;font:500 34px/46px var(--ghf)', '3/5');
+const cntV = ['3/5', '4/5', '5/5'];
+sqEls.slice(3).forEach((s, i) => {
+  const at = F(89.4) + i * 10;
+  M.kf(s, 'scaleX', [[at, 1], [at + 3, 0, 'gentleIn'], [at + 6, 1, 'softLand']]);
+  M.kf(s, 'backgroundColor', [[0, '#ff6b4a'], [at + 3, '#ff6b4a'], [at + 3, '#33c47a']]);
+  M.mark(at + 3, 'show', 'test green ' + (i + 1));
+});
+M.kf(cnt, 'opacity', [[0, 1]]);
+cntV.forEach((v, i) => { if (i) { const c2 = el('div', '', gh, 'position:absolute;left:760px;top:300px;font:500 34px/46px var(--ghf);background:#fff', v); M.show(c2, F(89.4) + (i - 1) * 10 + 3); } });
+M.enter(done, { at: F(90.6), frames: 12, ease: 'softLand', from: { y: 16, opacity: 0 } });
+const ring2 = el('div', '', gh, 'position:absolute;left:440px;top:262px;width:320px;height:122px;border:4px solid #33c47a;border-radius:64px');
+M.show(ring2, F(90.4), F(91.3));
+M.kf(ring2, 'scale', [[F(90.4), 1], [F(91.3), 1.8, 'softLand']]);
+M.kf(ring2, 'opacity', [[F(90.4), 1], [F(91.3), 0]]);
+const decide = el('div', 'big', S3f, 'left:0;width:1920px;text-align:center;top:690px;color:var(--ink);font-size:76px', 'The tests decide. Not the AI.');
+M.words(decide, { at: F(92.3), mech: 'rise', dist: 36, gaps: [5, 5, 9, 5, 5], frames: 13 });
+M.drift(gh, { prop: 'scale', from: 1, to: .98, start: F(88.2), end: F(95) });
+M.cut(F(88.2), { hide: ['#s3e'], show: ['#s3f'] });
+
+/* ============================================================================================
+   SCENE 4 · 95–122 s · class mode and the pilot numbers
+   rec08.mp4: the real teacher pages, demonstration class (scripts/turma-demonstracao.sql) — tools-record.mjs rec08
+   VO C4a at 95.4 s (0–13.0), C4b at 108.8 s (13.2–25.4)
+   ============================================================================================ */
+const S4 = scene('s4', 'paper');
+const cam4 = el('div', 'cam', S4);
+const PX = 280, PY = 40, PW = 1360, PS = PW / 1440;
+const pan = browser(cam4, { x: PX, y: PY, w: PW, src: 'assets/rec08.mp4', video: true, start: 95.0, mediaStart: 1.6 });
+const p8b = el('video', '', pan, `position:absolute;left:0;top:44px;width:${PW}px`);
+p8b.muted = true; p8b.preload = 'auto'; p8b.src = 'assets/rec08.mp4'; p8b.setAttribute('data-start', 102.5); p8b.setAttribute('data-media-start', 12.4);
+const p8c = el('video', '', pan, `position:absolute;left:0;top:44px;width:${PW}px`);
+p8c.muted = true; p8c.preload = 'auto'; p8c.src = 'assets/rec08.mp4'; p8c.setAttribute('data-start', 104.3); p8c.setAttribute('data-media-start', 21.4);
+M.show(p8b, F(102.5)); M.show(p8c, F(104.3));
+const pp = (x, y) => ({ x: PX + x * PS, y: PY + 44 + y * PS });
+const O4 = pp(720, 450);
+const cam4To = (p, sc, tx = 960, ty = 500) => ({ scale: sc, x: tx - O4.x - (p.x - O4.x) * sc, y: ty - O4.y - (p.y - O4.y) * sc });
+M.camera(cam4, [
+  [F(95.0), cam4To(pp(560, 120), 1.5, 900, 300)],          // the top bar: "Minhas turmas"
+  [F(96.6), cam4To(pp(600, 140), 1.5, 900, 300)],
+  [F(97.3), { scale: 1, x: 0, y: 0 }, 'softInOut'],
+  [F(101.4), { scale: 1, x: 0, y: 0 }],
+  [F(102.1), cam4To(pp(300, 620), 1.35, 760, 560), 'softInOut'],   // the columns, left to right
+  [F(102.5), cam4To(pp(360, 470), 1.35, 760, 480)],
+  [F(104.2), cam4To(pp(520, 560), 1.35, 760, 480)],
+  [F(104.3), cam4To(pp(1100, 470), 1.25, 1100, 500)],
+  [F(105.4), cam4To(pp(1240, 420), 1.6, 1180, 480), 'softInOut'],  // Carla's drawer: failing tests and the reviewer's question
+  [F(108.4), cam4To(pp(1240, 470), 1.66, 1180, 480)],
+], { origin: `${O4.x}px ${O4.y}px`, ease: 'cruise' });
+M.mark(F(102.5), 'cut', 'filter: stuck'); M.mark(F(104.3), 'cut', 'drawer');
+const mail = el('div', '', S4, 'position:absolute;left:90px;top:110px;display:flex;align-items:center;gap:18px;background:#fff;border:1px solid #d9d4c6;border-radius:8px;padding:18px 26px;box-shadow:0 14px 40px rgba(20,18,12,.18);z-index:5',
+  `<svg width="52" height="38" viewBox="0 0 54 40"><rect x="2" y="2" width="50" height="36" rx="5" fill="#fff" stroke="#5b3df5" stroke-width="3"/><path d="M4 5l23 18L50 5" fill="none" stroke="#5b3df5" stroke-width="3" stroke-linejoin="round"/></svg><span style="font:500 36px/1 var(--sans);color:var(--ink)">toda segunda, um resumo por e-mail</span>`);
+M.enter(mail, { at: F(104.8), frames: 12, ease: 'softLand', from: { x: -80, opacity: 0 } });
+M.exit(mail, { at: F(107.9), frames: 7, ease: 'accelExit', to: { x: -60, opacity: 0 }, hide: true });
+M.mark(F(108.4), 'cut', 'hard cut to the numbers');
+
+const S4b = scene('s4b', 'night');
+const P = PROPS.pilot;
+const n1 = el('div', 'num', S4b, 'top:330px', P.openedPct + '%');
+const l1 = el('div', 'numlab', S4b, 'top:590px', 'opened a pull request');
+M.count(n1, { at: F(109.0), from: 0, to: P.openedPct, frames: 36, format: (v) => v + '%' });
+M.enter(n1, { at: F(108.95), frames: 10, ease: 'softLand', from: { y: 30 } });
+M.enter(l1, { at: F(109.3), frames: 12, ease: 'softLand', from: { y: 16, opacity: 0 } });
+for (let i = 0; i < 3; i++) {
+  const d = el('div', '', S4b, `position:absolute;left:${900 + i * 60}px;top:690px;width:24px;height:24px;border-radius:50%;border:3px solid #5b3df5`);
+  M.kf(d, 'backgroundColor', [[0, 'rgba(0,0,0,0)'], [F(110.0) + i * 9, 'rgba(0,0,0,0)'], [F(110.0) + i * 9 + 1, '#5b3df5']]);
+  M.show(d, F(109.4), F(114.0));
+}
+M.exit(n1, { at: F(113.6), frames: 9, ease: 'accelExit', to: { y: -140, opacity: 0 }, hide: true });
+M.exit(l1, { at: F(113.6), frames: 9, ease: 'accelExit', to: { y: -100, opacity: 0 }, hide: true });
+const n2 = el('div', 'num', S4b, 'top:300px', P.minutesToPr + ' min');
+const l2 = el('div', 'numlab', S4b, 'top:560px', 'to the first pull request');
+M.count(n2, { at: F(113.9), from: 0, to: P.minutesToPr, frames: 30, format: (v) => v + ' min' });
+M.enter(n2, { at: F(113.85), frames: 10, ease: 'softLand', from: { y: 60 } });
+M.enter(l2, { at: F(114.2), frames: 12, ease: 'softLand', from: { y: 16, opacity: 0 } });
+// timeline: repository created -> first PR at 9, 16, 21 min
+const tl = el('div', '', S4b, 'position:absolute;left:560px;top:700px;width:800px;height:2px;background:#3a3a3a');
+M.show(tl, F(114.2), F(117.6));
+const tl0 = el('div', '', S4b, 'position:absolute;left:470px;top:722px;font:400 24px/1 var(--sans);color:#a9a59b', 'repository created');
+M.show(tl0, F(114.2), F(117.6));
+P.prMinutes.forEach((m, i) => {
+  const d = el('div', '', S4b, 'position:absolute;left:548px;top:689px;width:24px;height:24px;border-radius:50%;background:#5b3df5');
+  const lb = el('div', '', S4b, `position:absolute;left:${560 + m * 30 - 30}px;top:${650 - i * 0}px;width:60px;text-align:center;font:500 22px/1 var(--mono);color:#f4f1ea`, m + "'");
+  M.show(d, F(114.4), F(117.6)); M.show(lb, F(115.6) + i * 4, F(117.6));
+  M.kf(d, 'x', [[F(114.4) + i * 4, 0], [F(115.6) + i * 4, m * 30, 'softLand']]);
+});
+M.exit(n2, { at: F(117.4), frames: 9, ease: 'accelExit', to: { y: -140, opacity: 0 }, hide: true });
+M.exit(l2, { at: F(117.4), frames: 9, ease: 'accelExit', to: { y: -100, opacity: 0 }, hide: true });
+const n3 = el('div', 'num', S4b, 'top:300px', String(P.missionsDone));
+const l3 = el('div', 'numlab', S4b, 'top:560px', 'missions completed');
+M.count(n3, { at: F(117.7), from: 0, to: P.missionsDone, frames: 20 });
+M.enter(n3, { at: F(117.65), frames: 10, ease: 'softLand', from: { y: 60 } });
+M.enter(l3, { at: F(118.0), frames: 12, ease: 'softLand', from: { y: 16, opacity: 0 } });
+for (let i = 0; i < P.missionsDone; i++) {
+  const d = el('div', '', S4b, `position:absolute;left:${948 - (P.missionsDone - 1) * 21 + i * 42}px;top:690px;width:30px;height:30px;border-radius:50%;background:#33c47a`);
+  M.show(d, F(118.3) + i * 10);
+  M.kf(d, 'y', [[F(118.3) + i * 10, -70], [F(118.3) + i * 10 + 10, 0, 'gentleIn'], [F(118.3) + i * 10 + 15, -10, 'softLand'], [F(118.3) + i * 10 + 18, 0, 'gentleIn']]);
+  M.mark(F(118.3) + i * 10 + 12, 'show', 'mission dot');
+}
+M.drift(n3, { prop: 'scale', from: 1, to: .97, start: F(118.1), end: F(122) });
+M.cut(F(108.4), { hide: ['#s4'], show: ['#s4b'] });
+
+/* ============================================================================================
+   SCENE 5 · 122–153 s · architecture and close
+   VO C5 at 122.4 s
+   ============================================================================================ */
+const S5 = scene('s5', 'night');
+const PERSON = '<svg width="58" height="58" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.2" fill="#f4f1ea"/><path d="M3.5 21.5c.8-4.6 4.2-7.2 8.5-7.2s7.7 2.6 8.5 7.2z" fill="#f4f1ea"/></svg>';
+const NODES = [   // title, line, icon, centre x, centre y
+  ['Student', 'pastes a posting', PERSON, 380, 330],
+  ['Vaga Viva API', 'Spring Boot', icon('springboot', 58), 960, 330],
+  ['GitHub App', 'repo + webhooks', icon('github', 58, '#f4f1ea'), 1540, 330],
+  ['Claude Haiku', 'writes the explanations', icon('claude', 58), 960, 660],
+  ['GitHub Actions', 'runs the tests', icon('githubactions', 58), 1540, 660],
+];
+const NAT = [122.15, 124.1, 125.8, 133.6, 131.0];
+el('div', '', S5, 'position:absolute;inset:0',
+  `<svg width="1920" height="1080"><g stroke="#4a4a4a" stroke-width="4" fill="none">
+   <path id="e01" d="M610 330 H730" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+   <path id="e12" d="M1190 330 H1310" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+   <path id="e24" d="M1540 415 V575" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+   <path id="e13" d="M960 415 V575" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g></svg>`);
+const r5 = rng(23);
+NODES.forEach(([t, s, ic, cx, cy], i) => {
+  const n = el('div', 'node', S5, `left:${cx - 230}px;top:${cy - 85}px`, `<div class="nic">${ic}</div><div><b>${t}</b><span>${s}</span></div>`);
+  for (let k = 0; k < 6; k++) {   // purple dots gather where the card lands
+    const d = el('div', '', S5, 'position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#5b3df5');
+    const sx = 160 + r5() * 1600, sy = 120 + r5() * 720, at = F(NAT[i]) - 14;
+    M.show(d, Math.max(at, F(122.0)), at + 14);
+    M.kf(d, 'x', [[at, sx], [at + 13, cx - 9 + (k - 2.5) * 8, 'softInOut']]);
+    M.kf(d, 'y', [[at, sy], [at + 13, cy - 9, 'softInOut']]);
+  }
+  M.enter(n, { at: F(NAT[i]), frames: 12, ease: 'snapSettle', from: { scale: .8, opacity: 0 } });
+});
+M.kf('#e01', 'strokeDashoffset', [[F(124.5), 1], [F(124.9), 0, 'softLand']]);
+M.kf('#e12', 'strokeDashoffset', [[F(126.2), 1], [F(126.6), 0, 'softLand']]);
+M.kf('#e24', 'strokeDashoffset', [[F(131.4), 1], [F(131.8), 0, 'softLand']]);
+M.kf('#e13', 'strokeDashoffset', [[F(134.0), 1], [F(134.4), 0, 'softLand']]);
+// code filter on the API -> GitHub App edge
+const fbar = el('div', '', S5, 'position:absolute;left:1242px;top:280px;width:16px;height:100px;border-radius:8px;background:#5b3df5');
+const flab = el('div', '', S5, 'position:absolute;left:1150px;top:410px;width:200px;text-align:center;font:600 26px/1 var(--mono);color:#c9c5bb', 'code filter');
+M.enter(fbar, { at: F(136.3), frames: 10, ease: 'snapSettle', from: { scaleY: 1.8, opacity: 0 } });
+M.enter(flab, { at: F(136.4), frames: 10, ease: 'softLand', from: { y: 10, opacity: 0 } });
+// the data pulse
+const pw = el('div', 'dotw', S5, 'z-index:4'); el('div', 'pulse', pw);
+const PATH = [  // [time, x, y]
+  [126.6, 610, 330], [127.3, 730, 330], [127.6, 1190, 330], [128.3, 1310, 330], [128.9, 1540, 415],
+  [131.2, 1540, 415], [131.9, 1540, 575], [132.4, 1540, 575], [133.0, 1540, 415], [133.4, 1310, 330], [133.7, 1190, 330],
+  [134.0, 960, 415], [134.5, 960, 575], [135.2, 960, 575], [135.8, 960, 415], [136.4, 1190, 330], [137.6, 1540, 415],
+];
+M.show(pw, F(126.6), F(138.0));
+M.kf(pw, 'x', PATH.map(([t, x], i) => [F(t), x, i ? 'softInOut' : undefined]));
+M.kf(pw, 'y', PATH.map(([t, , y], i) => [F(t), y, i ? 'softInOut' : undefined]));
+M.kf(fbar, 'scaleY', [[F(136.95), 1], [F(137.05), 1.3], [F(137.3), 1, 'softLand']]);
+const LOCK = '<svg width="26" height="30" viewBox="0 0 22 26"><rect x="2" y="11" width="18" height="13" rx="3" fill="#f4f1ea"/><path d="M6 11V7a5 5 0 0 1 10 0v4" stroke="#f4f1ea" stroke-width="3" fill="none"/></svg>';
+function seal(html, cx, y, at, cls) {
+  const w = el('div', '', S5, `position:absolute;left:${cx}px;top:${y}px;width:0;height:0;z-index:5`);
+  el('div', 'seal' + (cls ? ' ' + cls : ''), w, 'left:0;top:0;transform:translateX(-50%)', html);
+  M.enter(w, { at: F(at), frames: 12, ease: 'snapSettle', from: { y: 20, scale: 1.15, opacity: 0 } });
+}
+seal('💬 PR comment', 1540, 168, 137.5, 'plain');
+seal(LOCK + 'Deterministic plan', 960, 168, 139.8);
+seal(LOCK + 'Posting text never stored', 380, 168, 142.3);
+// the diagram dissolves into dots that flip green, gather into a 4 x 4 matrix and close into the mark (cause: Vaga Viva)
+const S5b = scene('s5b', 'night');
+const r6 = rng(41);
+const lg2w = el('div', 'lgw', S5b, 'left:960px;top:470px;z-index:5');
+const lg2box = el('div', 'lgbox', lg2w, 'left:-28px;top:-28px;width:56px;height:56px');
+el('div', 'lgcheck', lg2w, `left:${-LOGO / 2}px;top:${-LOGO / 2}px;width:${LOGO}px;height:${LOGO}px`,
+  `<svg width="${LOGO}" height="${LOGO}" viewBox="0 0 32 32"><path id="ck2" d="M8 17l5 5 11-12" stroke="#0e6b3c" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`);
+for (let i = 0; i < 40; i++) {
+  const w = el('div', 'dotw', S5b), d = el('div', 'dot', w, 'width:22px;height:22px;left:-11px;top:-11px');
+  const node = NODES[i % 5], sx = node[3] - 200 + r6() * 400, sy = node[4] - 70 + r6() * 140;
+  const cell = i % 16, tx = 960 + ((cell % 4) - 1.5) * 64, ty = 470 + (Math.floor(cell / 4) - 1.5) * 64;
+  const flip = F(143.9) + Math.round((sx / 1920) * 14);
+  M.show(w, F(143.6), F(145.0));
+  M.kf(d, 'backgroundColor', [[0, '#5b3df5'], [flip, '#5b3df5'], [flip + 1, '#33c47a']]);
+  M.kf(w, 'x', [[F(144.0), sx], [F(144.5), tx, 'softInOut'], [F(144.7), tx], [F(144.98), 960, 'gentleIn']]);
+  M.kf(w, 'y', [[F(144.0), sy], [F(144.5), ty, 'softInOut'], [F(144.7), ty], [F(144.98), 470, 'gentleIn']]);
+  M.kf(d, 'opacity', [[F(144.4), 1], [F(144.5), i < 16 ? 1 : 0]]);
+}
+M.show(lg2w, F(144.95));
+M.kf(lg2box, 'width', [[F(144.95), 56], [F(145.4), LOGO, 'snapSettle']], { fmt: (v) => v + 'px' });
+M.kf(lg2box, 'height', [[F(144.95), 56], [F(145.4), LOGO, 'snapSettle']], { fmt: (v) => v + 'px' });
+M.kf(lg2box, 'left', [[F(144.95), -28], [F(145.4), -LOGO / 2, 'snapSettle']], { fmt: (v) => v + 'px' });
+M.kf(lg2box, 'top', [[F(144.95), -28], [F(145.4), -LOGO / 2, 'snapSettle']], { fmt: (v) => v + 'px' });
+M.kf(lg2box, 'borderRadius', [[F(144.95), 28], [F(145.4), 28, 'snapSettle']], { fmt: (v) => v + 'px' });
+M.kf(lg2box, 'backgroundColor', [[F(144.95), '#33c47a'], [F(145.2), '#33c47a'], [F(145.5), '#f4f1ea']]);
+M.kf('#ck2', 'strokeDashoffset', [[F(145.25), 1], [F(145.7), 0, 'softLand']]);
+M.kf(lg2w, 'x', [[F(145.5), 0], [F(145.9), -300, 'softLand']]);
+M.kf(lg2w, 'y', [[F(145.5), 0], [F(145.9), -60, 'softLand']]);
+const wm2 = el('div', 'wordmark', S5b, 'left:794px;top:350px', 'Vaga Viva');
+M.words(wm2, { at: F(145.6), mech: 'rise', dist: 50, gaps: [5], frames: 13 });
+const claim = el('div', '', S5b, 'position:absolute;left:0;width:1920px;top:540px;text-align:center;font:600 58px/1 var(--brico);letter-spacing:-.02em;color:#f4f1ea;white-space:pre', 'Learn by doing. From real jobs.');
+M.words(claim, { at: F(146.0), mech: 'rise', dist: 30, gaps: [6, 6, 12, 6, 6], frames: 13 });
+const urls = el('div', '', S5b, 'position:absolute;left:0;width:1920px;top:650px;text-align:center;font:400 32px/1.5 var(--sans);color:#a9a59b;white-space:pre', PROPS.demoUrl + '\n' + PROPS.repoUrl);
+M.enter(urls, { at: F(148.6), frames: 14, ease: 'softLand', from: { y: 16, opacity: 0 } });
+const foot = el('div', '', S5b, 'position:absolute;left:0;width:1920px;top:800px;text-align:center;font:500 36px/1 var(--sans);color:#d6d2c8', 'Hack Brasil 2026 · Acesso à educação');
+M.enter(foot, { at: F(149.6), frames: 14, ease: 'softLand', from: { y: 10, opacity: 0 } });
+const lockup = [lg2w, wm2, claim, urls, foot];
+M.drift(S5b, { prop: 'scale', from: 1, to: .975, start: F(146), end: F(153) });
+M.cut(F(143.6), { show: ['#s5b'] });
+M.kf(S5, 'opacity', [[F(143.6), 1], [F(144.1), 0]]);
+M.hide(S5, F(144.2));
+
+/* scene cuts */
+M.show(S1, 0, F(20.0));
+M.cut(F(20.0), { hide: ['#s1'], show: ['#s2'] });
+M.cut(F(55.0), { hide: ['#s2d'], show: ['#s3'] });
+M.cut(F(95.0), { hide: ['#s3f'], show: ['#s4'] });
+M.cut(F(122.0), { hide: ['#s4b'], show: ['#s5'] });
+// the logo carried from scene 1 rides into the top-left corner of scene 2
+const cornerLogo = el('div', '', main, 'position:absolute;left:40px;top:28px;display:flex;align-items:center;gap:12px;z-index:20;font:600 28px/1 var(--brico);letter-spacing:-.02em;color:#1a1915',
+  '<svg width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1a1915"/><path d="M8 17l5 5 11-12" stroke="#33c47a" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Vaga Viva');
+// it lands on the product's own header logo inside the recording (video px ~ 40,15) and hands off to it
+const hdr = vp(22, 12);
+M.hide(cornerLogo, 0);   // the recording carries the product's own logo
+cornerLogo.style.left = hdr.x + 'px'; cornerLogo.style.top = hdr.y + 'px'; cornerLogo.style.transformOrigin = '0 0';
+M.kf(cornerLogo, 'x', [[F(20.0), 680 - hdr.x], [F(20.55), 0, 'softLand']]);
+M.kf(cornerLogo, 'y', [[F(20.0), 430 - hdr.y], [F(20.55), 0, 'softLand']]);
+M.kf(cornerLogo, 'scale', [[F(20.0), 3.6], [F(20.55), .8, 'softLand']]);
+
+/* ============================================================================================
+   SUBTITLES (pt-BR), timed to the narration's own words (faster-whisper word timings, audio/words.json)
+   ============================================================================================ */
+const SUBS = [
+  [0.5, [[0.0, 2.9, 'As vagas de entrada continuam pedindo experiência.'],
+         [3.66, 10.3, 'O júnior lê a vaga, vê um muro de tecnologias e não tem nada que prove que sabe usá-las.'],
+         [10.68, 13.4, 'Tutoriais ensinam sintaxe, não o trabalho.'],
+         [13.76, 18.9, 'Por isso criamos o Vaga Viva: aprender fazendo, a partir de uma vaga real.']]],
+  [20.4, [[0, 2.5, 'O aluno cola uma vaga real.'],
+          [3.46, 9.6, 'O Vaga Viva lê o nível e as competências que ela pede, com um vocabulário fechado, sem chute.'],
+          [10.22, 14.7, 'Monta um plano de cinco ou seis missões, das mais simples às mais difíceis.'],
+          [15.24, 19.5, 'Com um clique, um projeto completo chega ao GitHub do próprio aluno:'],
+          [20.32, 27.0, 'um README ligado à vaga, uma issue por missão e testes que falham até o aluno fazê-los passar.'],
+          [27.1, 31.2, 'Funciona com Java, TypeScript e Python,'],
+          [31.48, 34.3, 'e a vaga pode até ser encaminhada por e-mail.']]],
+  [55.4, [[0, 6.3, 'Quando o aluno abre um pull request, os testes rodam e o revisor responde um minuto depois.'],
+          [7.36, 11.6, 'Ele mostra o progresso, os testes que ainda falham e faz perguntas.'],
+          [12.4, 13.9, 'Ele nunca escreve o código.'],
+          [14.52, 21.1, 'Travou? Comente “dica” e receba uma dica por vez, cada uma mais perto do problema.'],
+          [21.66, 30.4, 'Tentamos quebrá-lo: pull requests de ataque pediram a solução e esconderam instruções no código, nos testes e no contrato da missão.'],
+          [31.06, 32.4, 'Ele continuou perguntando.'],
+          [32.96, 36.3, 'E quando os testes ficam verdes, a missão está pronta.'],
+          [36.88, 39.2, 'Quem decide são os testes, não a IA.']]],
+  [95.4, [[0, 3.4, 'Professores podem levar uma turma inteira a partir de uma vaga.'],
+          [3.98, 12.6, 'O painel mostra a missão de cada aluno, quem está travado e por quê, e toda segunda chega um resumo por e-mail.']]],
+  [109.0 - 13.4, [[13.58, 18.6, 'No nosso piloto com três testadores, todos abriram um pull request,'],
+                  [19.24, 22.6, 'uns quinze minutos depois de criar o repositório,'],
+                  [22.74, 25.1, 'e juntos concluíram quatro missões.']]],
+  [122.4, [[0, 7.9, 'Por dentro: uma API em Spring Boot, um GitHub App que cria o repositório e acompanha os pull requests,'],
+           [8.56, 16.5, 'o GitHub Actions rodando os testes, e o Claude Haiku escrevendo só as explicações, atrás de um filtro que bloqueia código.'],
+           [17.38, 21.7, 'O plano em si é determinístico, e o texto da vaga nunca é guardado.'],
+           [21.92, 23.4, 'Vaga Viva:'],
+           [23.62, 29.6, 'aprender fazendo, com vagas reais, e um revisor que nunca dá a resposta.']]],
+];
+// balanced captions: n chunks of at most 2 lines x 42 chars; time split by character share
+function balance(words, n) {            // split words into n groups of similar character length
+  const total = words.join(' ').length, out = []; let cur = [];
+  words.forEach((w) => {
+    cur.push(w);
+    const done = out.reduce((a, g) => a + g.join(' ').length + 1, 0) + cur.join(' ').length;
+    if (out.length < n - 1 && done >= total * (out.length + 1) / n) { out.push(cur); cur = []; }
+  });
+  if (cur.length) out.push(cur);
+  return out;
+}
+const CUES = [];
+SUBS.forEach(([off, list]) => list.forEach(([a, b, text]) => {
+  const words = text.split(' ');
+  let n = Math.ceil(text.length / 80);
+  let chunks;
+  for (;;) {
+    chunks = balance(words, n).map((g) => (g.join(' ').length > 42 ? balance(g, 2).map((x) => x.join(' ')) : [g.join(' ')]));
+    if (chunks.every((c) => c.every((l) => l.length <= 44))) break;
+    n++;
+  }
+  const total = chunks.reduce((sum, c) => sum + c.join(' ').length, 0);
+  let t = off + a;
+  chunks.forEach((c, i) => {
+    const dur = (b - a) * c.join(' ').length / total;
+    CUES.push({ start: t, end: i === chunks.length - 1 ? off + b + 0.2 : t + dur, lines: c });
+    t += dur;
+  });
+}));
+CUES.forEach((c) => {
+  const s = el('div', 'sub', main, '', `<span>${c.lines.join('<br>')}</span>`);
+  M.show(s, F(c.start), Math.min(F(c.end), F(DURATION)));
+});
+window.__cues = CUES;
+
+window.__ready = Motion.loaded().then(() => { if (/selftest/.test(location.search)) Motion.selfTest(M, { samples: 24 }); });
+</script>
+</body>
+</html>
