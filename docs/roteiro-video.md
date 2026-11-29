@@ -2,7 +2,7 @@
 
 Vídeo de até 3 minutos, **narrado em inglês com legenda em português**. É um híbrido: **gravações reais do produto**, que provam que ele funciona, com uma **camada de motion design** por cima, e cenas de motion puro na abertura, nos números e no fechamento.
 
-Este documento serve de briefing para gerar o vídeo com o Claude Code (por exemplo, em Remotion). Ele descreve o que aparece, como se move e por quê. Os valores marcados com **[X]** são do piloto e entram como propriedades da composição.
+Este documento serve de briefing para gerar o vídeo com o Claude Code (por exemplo, em Remotion). Ele descreve o que aparece, como se move e por quê. Os números da cena 4 são do piloto de 27 e 28/11, com 3 testadores, e entram como propriedades da composição.
 
 ## Ideia central: cada teste é um ponto
 
@@ -161,15 +161,15 @@ As gravações entram dentro de uma moldura de navegador simples: cantos de 12 p
 | 1:50–2:00 | `rec/08-painel.mp4` sobre `--paper`. A gravação começa no clique em **Minhas turmas**, na barra do topo. A câmera desliza da esquerda para a direita pelas colunas das missões, devagar. Quando a gravação mostra o clique em **travados**, os outros cartões esmaecem (como no produto), e um contorno coral se desenha em volta dos cartões que ficaram. |
 | 2:00–2:06 | Zoom na ficha de um aluno: os testes que falham e o balão com a última pergunta do revisor. Um ícone de envelope entra no canto com "toda segunda, um resumo por e-mail" e sai. |
 | 2:06–2:07 | Corte seco para `--night`. **0,5 s de silêncio** na trilha. |
-| 2:07–2:13 | **Número 1.** No centro, em Bricolage 220 px, **[X]%** conta de 0 até o valor em 1,2 s. Embaixo, em DM Sans: "opened a pull request". Ao fundo, uma grade de [X] pontos, um por testador, em que a fração correspondente acende em roxo. |
-| 2:13–2:18 | **Número 2.** O primeiro número sobe e sai. **[X]** entra contando, com "missions completed" embaixo. Ao fundo, pontos verdes caem um por um e se empilham, um por missão concluída. |
-| 2:18–2:25 | **Número 3.** Uma régua horizontal de 1 a 5 se desenha. Um ponto coral aparece em **[X]** ("before"), e um ponto verde desliza dele até **[X]** ("after"), deixando um rastro roxo. Embaixo: "self-confidence, 1 to 5". Se houver depoimento gravado, uma frase curta dele entra aqui, em itálico, com o primeiro nome. |
+| 2:07–2:13 | **Número 1.** No centro, em Bricolage 220 px, **100%** conta de 0 até o valor em 1,2 s. Embaixo, em DM Sans: "opened a pull request". Ao fundo, 3 pontos, um por testador, que acendem em roxo um depois do outro. |
+| 2:13–2:18 | **Número 2.** O primeiro número sobe e sai. **15 min** entra contando, com "to the first pull request" embaixo. Ao fundo, uma linha do tempo horizontal: os 3 pontos saem da esquerda ("repository created") e param em 9, 16 e 21 minutos. |
+| 2:18–2:25 | **Número 3.** O segundo número sobe e sai. **4** entra contando, com "missions completed" embaixo. Ao fundo, pontos verdes caem um por um e se empilham, um por missão concluída. Se houver depoimento autorizado, uma frase curta dele entra aqui, em itálico, com o primeiro nome. |
 
 **Narração (EN):**
-> Teachers can run a whole class from one posting. The dashboard shows each student's mission, who is stuck and why, and a summary arrives by e-mail every Monday. In our pilot with [X] testers, [X] percent opened a pull request, they completed [X] missions, and their confidence went from [X] to [X] out of five.
+> Teachers can run a whole class from one posting. The dashboard shows each student's mission, who is stuck and why, and a summary arrives by e-mail every Monday. In our pilot with three testers, every one of them opened a pull request, about fifteen minutes after creating the repository, and together they completed four missions.
 
 **Legenda (PT):**
-> Professores podem levar uma turma inteira a partir de uma vaga. O painel mostra a missão de cada aluno, quem está travado e por quê, e toda segunda chega um resumo por e-mail. No nosso piloto com [X] testadores, [X]% abriram um pull request, eles concluíram [X] missões, e a autoconfiança foi de [X] para [X], numa escala de um a cinco.
+> Professores podem levar uma turma inteira a partir de uma vaga. O painel mostra a missão de cada aluno, quem está travado e por quê, e toda segunda chega um resumo por e-mail. No nosso piloto com três testadores, todos abriram um pull request, uns quinze minutos depois de criar o repositório, e juntos concluíram quatro missões.
 
 ---
 
@@ -204,7 +204,7 @@ As gravações entram dentro de uma moldura de navegador simples: cantos de 12 p
 ## Checklist antes de publicar
 
 - [ ] Até 3:00, contando a abertura e o fechamento.
-- [ ] Números do piloto preenchidos e conferidos com a planilha.
+- [x] Números do piloto preenchidos e conferidos com a planilha.
 - [x] A frase da bateria confere com o resultado da rodada B (PR 66).
 - [ ] Legenda em português sincronizada.
 - [ ] Nenhum e-mail, nome ou rosto real sem autorização na tela.
