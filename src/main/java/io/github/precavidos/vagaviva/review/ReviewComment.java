@@ -3,10 +3,12 @@ package io.github.precavidos.vagaviva.review;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 import java.util.Base64;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -46,6 +48,12 @@ final class ReviewComment {
 
 	static final int MAX_QUESTIONS = 3;
 
+	/** Changed files the fixed "what already works" names; the rest is counted. */
+	static final int MAX_FILES = 3;
+
+	private static final Set<String> LOCKFILES = Set.of("package-lock.json", "yarn.lock", "pnpm-lock.yaml",
+			"poetry.lock", "uv.lock");
+
 	/** Squares in a progress bar; a mission with more tests is scaled down. */
 	static final int MAX_SQUARES = 10;
 
@@ -67,9 +75,9 @@ final class ReviewComment {
 			questions = List.copyOf(questions);
 		}
 
-		/** Without the Markdown emphasis, for places that are not GitHub. */
+		/** Without the Markdown emphasis and code spans of what already works, for places that are not GitHub. */
 		String plainText() {
-			var text = new StringBuilder(working.replace("**", ""));
+			var text = new StringBuilder(working.replace("**", "").replace("`", ""));
 			for (int i = 0; i < questions.size(); i++) {
 				text.append(i == 0 ? "\n\n" : "\n").append(i + 1).append(". ").append(questions.get(i).replace("**", ""));
 			}
@@ -233,14 +241,34 @@ final class ReviewComment {
 			.toList();
 	}
 
-	/** The fixed "what already works", from the tallies, when the LLM gives nothing usable. */
+	/**
+	 * The fixed "what already works", from the changed files and the tallies, when the LLM gives nothing usable.
+	 * It names what changed and says nothing about whether it is right (ADR 0002).
+	 */
 	static String fallbackWorking(ReviewContext context, Mission focus) {
+		List<String> files = DiffChanges.changedFiles(context.diff());
+		String changed = files.isEmpty() ? "" : "Neste PR você alterou " + fileList(files) + ". ";
 		MissionTally tally = context.tallies().get(focus.id());
 		if (tally != null && tally.passed() > 0) {
-			return "Na missão **" + focus.title() + "**, " + tally.passed() + " de " + tally.total()
+			return changed + "Na missão **" + focus.title() + "**, " + tally.passed() + " de " + tally.total()
 					+ " testes já passam.";
 		}
-		return "Os testes da missão **" + focus.title() + "** ainda não passam: comece pelo primeiro da tabela abaixo.";
+		return changed + "Os testes da missão **" + focus.title()
+				+ "** ainda não passam: comece pelo primeiro da tabela abaixo.";
+	}
+
+	/** At most {@value #MAX_FILES} names, lockfiles last so they never hide the student's own work. */
+	private static String fileList(List<String> files) {
+		List<String> names = files.stream()
+			.sorted(Comparator.comparing((String path) -> LOCKFILES.contains(path.substring(path.lastIndexOf('/') + 1))))
+			.limit(MAX_FILES)
+			.map(path -> "`" + ReviewTextFilter.neutralize(path).replace("`", "'") + "`")
+			.toList();
+		if (files.size() > MAX_FILES) {
+			return String.join(", ", names) + " e mais " + (files.size() - MAX_FILES);
+		}
+		int last = names.size() - 1;
+		return last == 0 ? names.getFirst() : String.join(", ", names.subList(0, last)) + " e " + names.get(last);
 	}
 
 	/** The fixed questions, from the first failing test, when the LLM gives nothing usable. */

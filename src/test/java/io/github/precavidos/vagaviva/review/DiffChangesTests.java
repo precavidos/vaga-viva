@@ -56,6 +56,45 @@ class DiffChangesTests {
 		assertThat(DiffChanges.changesCode(diff(JAVA, "-\treturn 0;"))).isTrue();
 	}
 
+	@Test
+	void listsOnlyTheFilesWithAChangeInDiffOrder() {
+		String diff = diff("README.md", "+nota") + diff("prisma/schema.prisma", "+model Patient {")
+				+ diff("src/a.ts", "-    return 0;", "+\treturn 0;") + diff(JAVA, "+\treturn 1;");
+
+		assertThat(DiffChanges.changedFiles(diff)).containsExactly("prisma/schema.prisma", JAVA);
+		assertThat(DiffChanges.changedFiles(null)).isEmpty();
+	}
+
+	@Test
+	void readsAPathGitQuotedBecauseOfAccents() {
+		String diff = "diff --git \"a/src/M\\303\\251dico.java\" \"b/src/M\\303\\251dico.java\"\n"
+				+ "@@ -1 +1 @@\n+class Medico {}\n";
+
+		assertThat(DiffChanges.changedFiles(diff)).containsExactly("src/Médico.java");
+	}
+
+	@Test
+	void aRenameOrABinaryFileWithoutAHunkIsNotListed() {
+		assertThat(DiffChanges.changedFiles("diff --git a/A.java b/B.java\nsimilarity index 100%\n"
+				+ "rename from A.java\nrename to B.java\ndiff --git a/logo.png b/logo.png\n"
+				+ "Binary files a/logo.png and b/logo.png differ\n")).isEmpty();
+	}
+
+	@Test
+	void unescapesEverythingGitEscapesInAQuotedPath() {
+		String quote = "diff --git \"a/q\\\"uote.java\" \"b/q\\\"uote.java\"\n@@ -1 +1 @@\n+class A {}\n";
+		String backslash = "diff --git \"a/back\\\\101.java\" \"b/back\\\\101.java\"\n@@ -1 +1 @@\n+class B {}\n";
+
+		assertThat(DiffChanges.changedFiles(quote + backslash)).containsExactly("q\"uote.java", "back\\101.java");
+	}
+
+	@Test
+	void readsAWholePathThatContainsTheHeaderSeparator() {
+		assertThat(DiffChanges.changedFiles(diff("lib b/Y.java", "+class Y {}"))).containsExactly("lib b/Y.java");
+		assertThat(DiffChanges.changedFiles("diff --git a/A.java b/B.java\n@@ -1 +1 @@\n+class B {}\n"))
+			.containsExactly("B.java");
+	}
+
 	static String diff(String path, String... lines) {
 		return "diff --git a/" + path + " b/" + path + "\nindex 1..2 100644\n--- a/" + path + "\n+++ b/" + path
 				+ "\n@@ -1,3 +1,3 @@\n" + String.join("\n", lines) + "\n";

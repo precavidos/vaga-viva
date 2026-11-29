@@ -19,7 +19,8 @@ import io.github.precavidos.vagaviva.review.ReviewContext.PreviousComment;
  * still fails and questions that lead to the fix, never the fix. Which tests fail and how many pass come from the
  * report, not from the LLM (ADR 0002); the LLM only writes what already works and the questions, and each part goes
  * through {@link ReviewTextFilter} on its own. What already works is the LLM's only when the diff changes code
- * ({@link DiffChanges}). A new comment on each run, with the previous one collapsed.
+ * ({@link DiffChanges}); without the LLM's, the fixed text names the changed files. A new comment on each run, with
+ * the previous one collapsed.
  */
 @Component
 class SocraticReviewer implements PullRequestReviewer {

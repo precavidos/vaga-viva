@@ -19,6 +19,8 @@ import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 
 import io.github.precavidos.vagaviva.archetype.ArchetypeCatalog;
@@ -45,6 +47,11 @@ class SocraticReviewerTests {
 
 	private static final Map<String, MissionTally> TALLIES = Map.of("patients-api", new MissionTally(5, 5),
 			"persistence", new MissionTally(1, 4));
+
+	private static final Map<String, MissionTally> NOTHING_PASSES = Map.of("patients-api", new MissionTally(0, 5),
+			"persistence", new MissionTally(0, 4));
+
+	private static final String PRISMA = DiffChangesTests.diff("prisma/schema.prisma", "+model Patient {");
 
 	private static final String CODE_DIFF = DiffChangesTests.diff("src/main/java/Patient.java", "+@Entity");
 
@@ -136,8 +143,30 @@ class SocraticReviewerTests {
 				List.of(failed("persistence", "gravaNoBanco")), List.of()));
 
 		assertThat(postedBody()).doesNotContain("Você já criou a entidade")
+			.doesNotContain("Neste PR você alterou")
 			.contains("Na missão **Pacientes no banco de dados**, 1 de 4 testes já passam.")
 			.contains("1. De onde o repositório lê os pacientes hoje?");
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "", "Faça:\n```\nx\n```", "sem LLM" })
+	void namesTheChangedFileWhenNoTestPassesAndThereIsNoDescription(String working) {
+		llm = working.equals("sem LLM") ? Optional.empty()
+				: Optional.of(new ReviewWriter.Written(working, List.of("Onde os pacientes ficam guardados?")));
+
+		reviewer.review(nothingPasses());
+
+		assertThat(postedBody()).contains("### ✅ O que já está funcionando\n\nNeste PR você alterou `prisma/schema.prisma`. "
+				+ "Os testes da missão **Pacientes no banco de dados** ainda não passam: comece pelo primeiro da tabela abaixo.");
+	}
+
+	@Test
+	void keepsTheLlmDescriptionWhenNoTestPasses() {
+		llm = Optional.of(new ReviewWriter.Written("Você criou o model Patient no schema.", List.of("Onde?")));
+
+		reviewer.review(nothingPasses());
+
+		assertThat(postedBody()).contains("Você criou o model Patient no schema.").doesNotContain("Neste PR você alterou");
 	}
 
 	@Test
@@ -146,7 +175,9 @@ class SocraticReviewerTests {
 
 		reviewer.review(context(true, List.of(failed("persistence", "gravaNoBanco")), List.of()));
 
-		assertThat(postedBody()).contains("Na missão **Pacientes no banco de dados**, 1 de 4 testes já passam.")
+		assertThat(postedBody())
+			.contains("Neste PR você alterou `src/main/java/Patient.java`. "
+					+ "Na missão **Pacientes no banco de dados**, 1 de 4 testes já passam.")
 			.contains("1. O que o teste **gravaNoBanco** espera receber")
 			.contains("missoes/persistence.md, diz sobre esse caso?")
 			.contains("| `gravaNoBanco` | esperava algo em gravaNoBanco |");
@@ -310,6 +341,11 @@ class SocraticReviewerTests {
 		assertThat(ReviewComment.bar(new MissionTally(1, 3), false)).isEqualTo("🟩⬜⬜ 1/3");
 		assertThat(ReviewComment.bar(new MissionTally(10, 20), true)).isEqualTo("🟩🟩🟩🟩🟩🟥🟥🟥🟥🟥 10/20");
 		assertThat(ReviewComment.bar(null, true)).isEqualTo("sem resultado ainda");
+	}
+
+	private static ReviewContext nothingPasses() {
+		return new ReviewContext("token", REPO, 7, "abc1234def", PLAN, PRISMA, true,
+				List.of(failed("persistence", "gravaNoBanco")), List.of(), NOTHING_PASSES);
 	}
 
 	private String postedBody() {
