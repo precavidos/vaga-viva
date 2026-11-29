@@ -21,7 +21,7 @@ final class DiffChanges {
 
 	private static final Pattern SLASH_COMMENT = Pattern.compile("^(?://|/\\*|\\*(?:\\s|/|$)).*");
 
-	private static final Pattern OCTAL = Pattern.compile("\\\\([0-7]{3})");
+	private static final Pattern ESCAPE = Pattern.compile("\\\\([0-7]{3}|.)");
 
 	private DiffChanges() {
 	}
@@ -68,16 +68,34 @@ final class DiffChanges {
 		return List.copyOf(changed);
 	}
 
-	/** The new path of a file's header line; Git quotes it and escapes its bytes when it has accents. */
+	/** The new path of a file's header line; Git quotes and escapes it when it has accents or odd characters. */
 	private static String path(String header) {
-		if (!header.endsWith("\"")) {
-			return header.substring(header.lastIndexOf(" b/") + 3);
+		if (header.endsWith("\"")) {
+			return unescape(header.substring(header.lastIndexOf(" \"b/") + 4, header.length() - 1));
 		}
-		String quoted = header.substring(header.lastIndexOf(" \"b/") + 4, header.length() - 1);
-		// Each octal escape is one byte of the UTF-8 name.
-		String bytes = OCTAL.matcher(quoted)
-			.replaceAll(m -> Matcher.quoteReplacement(String.valueOf((char) Integer.parseInt(m.group(1), 8))));
-		return new String(bytes.getBytes(StandardCharsets.ISO_8859_1), StandardCharsets.UTF_8);
+		// Without a rename both halves name the same file, even when the name itself contains " b/".
+		String names = header.substring(FILE_START.length());
+		int middle = names.length() / 2;
+		if (names.length() > 4 && names.charAt(middle) == ' '
+				&& names.substring(2, middle).equals(names.substring(middle + 3))) {
+			return names.substring(middle + 3);
+		}
+		return header.substring(header.lastIndexOf(" b/") + 3);
+	}
+
+	/** Git's C-style escapes, read left to right; each octal escape is one byte of the UTF-8 name. */
+	private static String unescape(String quoted) {
+		String text = ESCAPE.matcher(new String(quoted.getBytes(StandardCharsets.UTF_8), StandardCharsets.ISO_8859_1))
+			.replaceAll(m -> Matcher.quoteReplacement(escaped(m.group(1))));
+		return new String(text.getBytes(StandardCharsets.ISO_8859_1), StandardCharsets.UTF_8);
+	}
+
+	/** The character an escape stands for; a control character becomes a space. */
+	private static String escaped(String escape) {
+		if (escape.length() == 3) {
+			return String.valueOf((char) Integer.parseInt(escape, 8));
+		}
+		return escape.equals("\"") || escape.equals("\\") ? escape : " ";
 	}
 
 	private static void keep(List<String> lines, String path, String line) {

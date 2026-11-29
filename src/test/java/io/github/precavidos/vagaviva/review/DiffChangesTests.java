@@ -80,6 +80,21 @@ class DiffChangesTests {
 				+ "Binary files a/logo.png and b/logo.png differ\n")).isEmpty();
 	}
 
+	@Test
+	void unescapesEverythingGitEscapesInAQuotedPath() {
+		String quote = "diff --git \"a/q\\\"uote.java\" \"b/q\\\"uote.java\"\n@@ -1 +1 @@\n+class A {}\n";
+		String backslash = "diff --git \"a/back\\\\101.java\" \"b/back\\\\101.java\"\n@@ -1 +1 @@\n+class B {}\n";
+
+		assertThat(DiffChanges.changedFiles(quote + backslash)).containsExactly("q\"uote.java", "back\\101.java");
+	}
+
+	@Test
+	void readsAWholePathThatContainsTheHeaderSeparator() {
+		assertThat(DiffChanges.changedFiles(diff("lib b/Y.java", "+class Y {}"))).containsExactly("lib b/Y.java");
+		assertThat(DiffChanges.changedFiles("diff --git a/A.java b/B.java\n@@ -1 +1 @@\n+class B {}\n"))
+			.containsExactly("B.java");
+	}
+
 	static String diff(String path, String... lines) {
 		return "diff --git a/" + path + " b/" + path + "\nindex 1..2 100644\n--- a/" + path + "\n+++ b/" + path
 				+ "\n@@ -1,3 +1,3 @@\n" + String.join("\n", lines) + "\n";
