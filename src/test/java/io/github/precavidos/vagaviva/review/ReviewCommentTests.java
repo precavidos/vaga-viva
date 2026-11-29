@@ -99,6 +99,37 @@ class ReviewCommentTests {
 			.plainText()).isEqualTo("Na missão X, 1 de 3 testes já passam.\n\n1. O que o teste a espera?");
 	}
 
+	@Test
+	void citesAtMostThreeFilesWithLockfilesLast() {
+		assertThat(working("a.ts", "b.ts")).startsWith("Neste PR você alterou `a.ts` e `b.ts`. ");
+		assertThat(working("a.ts", "b.ts", "c.ts", "d.ts", "e.ts"))
+			.startsWith("Neste PR você alterou `a.ts`, `b.ts`, `c.ts` e mais 2. ");
+		assertThat(working("package-lock.json", "package.json", "prisma/schema.prisma"))
+			.startsWith("Neste PR você alterou `package.json`, `prisma/schema.prisma` e `package-lock.json`. ");
+	}
+
+	@Test
+	void neutralizesAHostileFileName() {
+		assertThat(working("src/`@maria`.ts")).contains("`src/'@\u200Bmaria'.ts`").doesNotContain("@maria");
+	}
+
+	@Test
+	void plainTextDropsTheBackticksOfWhatAlreadyWorksOnly() {
+		assertThat(new Summary("Você alterou `a.ts`.", List.of("O que é `id`?")).plainText())
+			.isEqualTo("Você alterou a.ts.\n\n1. O que é `id`?");
+	}
+
+	private static String working(String... paths) {
+		var diff = new StringBuilder();
+		for (String path : paths) {
+			diff.append(DiffChangesTests.diff(path, "+x"));
+		}
+		var plan = new StudentPlan("java-spring", "clinic-scheduling", List.of(BUG_HUNT));
+		var context = new ReviewContext("token", "maria/repo", 7, "abc", plan, diff.toString(), true, List.of(),
+				List.of(), Map.of("bug-hunt", new MissionTally(0, 4)));
+		return ReviewComment.fallbackWorking(context, BUG_HUNT);
+	}
+
 	private static String comment(FailedTest test) {
 		var plan = new StudentPlan("java-spring", "clinic-scheduling", List.of(BUG_HUNT));
 		var context = new ReviewContext("token", "maria/repo", 7, "abc", plan, "diff", true, List.of(test), List.of(),
