@@ -74,7 +74,7 @@
     .skip { position: absolute; left: -9999px; }
     .skip:focus { left: 16px; top: 16px; display: inline-flex; align-items: center; min-height: 44px; background: var(--card); padding: 8px 12px; z-index: 20; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    code { font: 600 .88em var(--mono); padding: 1px 5px; border-radius: var(--r-xs); background: var(--paper-2); }
+    code { font: 600 .88em var(--mono); padding: 1px 4px; border-radius: var(--r-xs); background: var(--paper-2); }
 
     /* DESIGN.md 2.3: Bricolage 600 in every title. The landing's h2 is larger than the app's 28 px: it opens a screen. */
     h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.025em; margin: 0; }
@@ -84,7 +84,7 @@
     /* Buttons (DESIGN.md 4.1): purple primary, outlined secondary, 6 px corners, 1 px lift on hover. */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px;
-      padding: 12px 22px; border-radius: var(--r-sm); font: 700 16px/1.1 var(--body); text-decoration: none;
+      padding: 12px 24px; border-radius: var(--r-sm); font: 700 16px/1.1 var(--body); text-decoration: none;
       border: 1px solid var(--purple); background: var(--purple); color: #fff; cursor: pointer;
       transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
     }
@@ -100,7 +100,7 @@
     /* Header */
     .top { position: relative; z-index: 5; border-bottom: 1px solid var(--line); }
     .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 600 21px/1 var(--display); letter-spacing: -.025em; text-decoration: none; }
+    .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 600 21px/1 var(--display); text-decoration: none; }
     .logo rect { fill: var(--ink); }
     .logo path { stroke: var(--logo-check); }
     .top nav { display: flex; gap: 28px; }
@@ -171,13 +171,12 @@
     .cell h3 { display: flex; align-items: center; gap: 12px; }
     .cell p { margin: 8px 0 0; font-size: 15.5px; color: var(--ink-2); max-width: 36em; }
     .cell .more { margin-top: 4px; }
-    .num { display: inline-grid; place-items: center; min-width: 30px; height: 24px; padding: 0 6px; border-radius: var(--r-xs); background: var(--ink); color: var(--paper); font: 600 12px/1 var(--mono); letter-spacing: 0; }
+    .num { display: inline-grid; place-items: center; min-width: 32px; height: 24px; padding: 0 6px; border-radius: var(--r-xs); background: var(--ink); color: var(--paper); font: 600 12px/1 var(--mono); letter-spacing: 0; }
 
     /* One whole piece of the app or of GitHub, cut tight to its own box, centred in a recessed pane with the same
        margin on every side and never cropped (github.com's product cells). The pane's ground is the system's dot. */
     .pane { --pad: clamp(20px, 3vw, 36px); position: relative; overflow: hidden; aspect-ratio: var(--pane, 16 / 10); border-radius: var(--r-md); background: radial-gradient(circle, var(--line) 1px, transparent 1.4px) 0 0 / 14px 14px, var(--paper-2); }
-    .pane img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: calc(100% - 2 * var(--pad)); max-height: calc(100% - 2 * var(--pad)); border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; transition: transform var(--t-base) var(--ease-out); }
-    .cell:hover .pane img { transform: scale(1.02); }
+    .pane img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: calc(100% - 2 * var(--pad)); max-height: calc(100% - 2 * var(--pad)); border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; }
     .pane.tall { --pane: 1 / 1; --pad: 20px; }
 
     /* Stacks: a template repository as a folder, dark like every GitHub panel (DESIGN.md 2), its technologies as
@@ -189,11 +188,11 @@
     .repo .f-back::before { content: ""; position: absolute; left: -1px; top: -15px; width: 78px; height: 16px; background: #1e1e1e; border: 1px solid #34312c; border-bottom: 0; border-radius: var(--r-sm) var(--r-sm) 0 0; }
     .repo .f-front { bottom: 24px; height: 104px; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px; background: #2a2a2a; border: 1px solid #3a3833; border-radius: var(--r-md); transform-origin: 50% 100%; transition: transform var(--t-slow) var(--ease-out); }
     .repo .f-front span { font: 600 11px/1.2 var(--mono); color: #a9a59b; overflow-wrap: anywhere; }
-    .repo .f-front b { font: 600 17px/1 var(--display); letter-spacing: -.02em; color: #f4f1ea; }
+    .repo .f-front b { font: 600 17px/1 var(--display); color: #f4f1ea; }
     .repo.is-open .f-front { transform: translateY(10px) scaleY(.92); }
     /* The sheets are placed from the folder's top edge (150 px above the stage's bottom). */
     .repo-pages { bottom: 150px; height: 0; z-index: 1; list-style: none; margin-top: 0; margin-bottom: 0; padding: 0; }
-    .repo-pages li { --x: calc((var(--i) - 2.5) * 22px); --y: calc(2px + var(--i) * 3px); position: absolute; left: 50%; top: 0; width: max-content; min-width: 104px; padding: 8px 11px 8px 9px; border: 1px solid #dcd7ca; border-radius: var(--r-xs); background: #f4f1ea; color: #141414; font: 600 12px/1.2 var(--mono); white-space: nowrap; transform: translate(calc(-50% + var(--x)), var(--y)) scale(var(--s, .7)); transform-origin: 50% 0; transition: transform var(--t-slow) var(--ease-out) calc(var(--i) * 45ms); }
+    .repo-pages li { --x: calc((var(--i) - 2.5) * 22px); --y: calc(2px + var(--i) * 3px); position: absolute; left: 50%; top: 0; width: max-content; min-width: 104px; padding: 8px 12px 8px 8px; border: 1px solid #dcd7ca; border-radius: var(--r-xs); background: #f4f1ea; color: #141414; font: 600 12px/1.2 var(--mono); white-space: nowrap; transform: translate(calc(-50% + var(--x)), var(--y)) scale(var(--s, .7)); transform-origin: 50% 0; transition: transform var(--t-slow) var(--ease-out) calc(var(--i) * 45ms); }
     .repo.is-open .repo-pages li { --s: 1; }
     .repo-pages li { display: flex; align-items: center; gap: 8px; }
     .repo-pages .si { width: 16px; height: 16px; flex: none; fill: var(--c); }
@@ -232,7 +231,7 @@
       .js .steps-pin { position: sticky; top: 0; height: 100vh; min-height: 620px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: 0; padding: 0; }
       .js .steps-text { display: block; padding: 0 48px 0 32px; }
       .js .steps-lead { margin: 16px 0 36px; }
-      .js .steps-track { display: block; position: relative; padding-left: 30px; }
+      .js .steps-track { display: block; position: relative; padding-left: 32px; }
       .js .steps-list { display: block; }
       .js .step { padding: 14px 0 12px; transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); }
       .js .step:first-child { border-top: 0; }
@@ -330,7 +329,7 @@
     .status-grid > div + div { border-left: 1px solid var(--line); }
     .status-grid p { margin: 0 0 16px; color: var(--ink-2); }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chips span { padding: 6px 9px; border-radius: var(--r-xs); background: var(--paper-2); font: 600 12.5px/1 var(--mono); }
+    .chips span { padding: 6px 8px; border-radius: var(--r-xs); background: var(--paper-2); font: 600 12.5px/1 var(--mono); }
     .roadmap { list-style: none; margin: 0; padding: 0; }
     .roadmap li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
     .roadmap li:first-child { border-top: 0; padding-top: 0; }
@@ -367,7 +366,7 @@
     footer :focus-visible { outline-color: #8a75ff; }
     .hb-card { display: inline-flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #2c2b28; border-radius: var(--r-md); background: #000; text-decoration: none !important; }
     .hb-card img { width: 36px; height: 36px; image-rendering: pixelated; }
-    .hb-word { font: 600 18px/1 var(--mono); letter-spacing: -.02em; color: #ededed; }
+    .hb-word { font: 600 18px/1 var(--mono); color: #ededed; }
     .hb-word b { font-weight: 600; color: #00d95a; }
     .hb-card small { display: block; font-size: 13px; color: #a9a59b; margin-top: 4px; }
     .foot-base { margin-top: 48px; padding-top: 24px; border-top: 1px solid #2c2b28; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; font-size: 14px; color: #a9a59b; }
