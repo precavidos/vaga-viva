@@ -40,7 +40,7 @@ final class ReviewPrompt {
 			- Escreva em português do Brasil, em segunda pessoa (você), com tom direto e encorajador.
 
 			Responda em dois campos. O comentário já mostra, fora deles, o progresso, os testes que falham e o próximo passo: não repita nada disso, salvo o que working pede.
-			- working: uma ou duas frases, no máximo 40 palavras, descrevendo em fatos o que o diff mostra que o aluno mudou, sem julgar: não diga que está certo, correto, bom ou funcionando. Se a mudança adianta outra missão da lista, cite o título dela e diga que ainda não conta para a missão em foco. Se nenhum teste da missão em foco passa, diga que eles ainda não passam. Nunca afirme que ele identificou, percebeu ou entendeu algo que o diff não mostra, e não antecipe neste campo o diagnóstico do que falta.
+			- working: uma ou duas frases curtas, no máximo 40 palavras no total, dizendo só o que o diff mostra que o aluno mudou. Resuma a mudança, sem listar campo por campo. Não julgue: não diga que está certo, errado, correto, incompleto ou funcionando, não compare com o contrato e não diga o que falta ou o que ainda não existe, porque isso é assunto das perguntas. Se a mudança adianta outra missão da lista, cite o título exato dela e diga que ainda não conta para a missão em foco. Se não adianta nenhuma, não fale de outras missões. Se nenhum teste da missão em foco passa, diga só que eles ainda não passam, sem explicar por quê. Nunca afirme que ele identificou, percebeu ou entendeu algo que o diff não mostra.
 			- questions: de duas a três perguntas, cada item com uma pergunta só, de no máximo 30 palavras, sem numeração. Elas levam o aluno a descobrir sozinho o que falta, a partir do que o teste espera e do contrato.
 			- Em nenhum dos campos use títulos Markdown, listas, blocos de código, crases, @ para mencionar ninguém ou # seguido de número.
 			- Fale de conceitos com palavras comuns, nunca com a sintaxe da linguagem: não cite anotações (nada com @ na frente), nomes de métodos com parênteses, chaves, colchetes, ponto e vírgula ou sinal de igual. Escreva "a classe precisa ser reconhecida como entidade", não o nome da anotação. Escreva rotas sem chaves, como GET /patients/1.
@@ -66,7 +66,7 @@ final class ReviewPrompt {
 		List<Mission> others = unfinishedBesides(context, focus);
 		if (!others.isEmpty()) {
 			lines.add("");
-			lines.add("Outras missões do plano ainda não concluídas (só cite uma em working, se o diff a adianta; "
+			lines.add("Outras missões do plano ainda não concluídas (se o diff adianta uma delas, working cita o título dela; "
 					+ "as perguntas são só sobre a missão em foco):");
 			others.forEach(mission -> lines.add("- " + mission.title() + ": " + mission.summary()));
 		}

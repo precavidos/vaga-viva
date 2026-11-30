@@ -117,9 +117,12 @@ class ClaudeReviewWriterTests {
 				List.of(failed(), new FailedTest("scheduling-rules", "naoSobrepoe", "esperava 409")), List.of());
 
 		assertThat(ReviewPrompt.user(context, PERSISTENCE, List.of(failed()), "c"))
+			.contains("se o diff adianta uma delas, working cita o título dela")
 			.contains("- Regras de agendamento: Agendar consultas.")
 			.doesNotContain("Cadastro de pacientes");
-		assertThat(ReviewPrompt.SYSTEM).contains("descrevendo em fatos o que o diff mostra que o aluno mudou, sem julgar")
+		assertThat(ReviewPrompt.SYSTEM).contains("dizendo só o que o diff mostra que o aluno mudou")
+			.contains("não compare com o contrato e não diga o que falta")
+			.contains("cite o título exato dela")
 			.doesNotContain("acertou");
 	}
 
