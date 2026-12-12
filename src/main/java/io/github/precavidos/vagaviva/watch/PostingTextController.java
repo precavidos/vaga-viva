@@ -14,14 +14,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.github.precavidos.vagaviva.jobposting.JobPostingReader;
 import io.github.precavidos.vagaviva.jobposting.RecentReadLimiter;
-import io.github.precavidos.vagaviva.jobposting.TooManyRecentReadsException;
 
 /**
  * The text of a posting from the weekly e-mail, so the start page can plan it:
  * the button "Montar meu plano para esta vaga" opens {@code /#link=<url>}.
  * Only posting addresses of the known platforms are read, so this is no
  * general page reader, and every read counts against the same
- * {@link RecentReadLimiter} as the job posting routes. The URL and the text are neither stored nor logged
+ * {@link RecentReadLimiter} as the job posting routes. The URL and the text
+ * are neither stored nor logged
  * (ADR 0003).
  */
 @RestController
@@ -49,13 +49,7 @@ class PostingTextController {
 		if (!CareerPageAddress.isKnownPosting(request.url())) {
 			return problem(HttpStatus.BAD_REQUEST, "Este link não é de uma vaga das empresas que o Vaga Viva acompanha.");
 		}
-		try {
-			readLimiter.check(http);
-		}
-		catch (TooManyRecentReadsException ex) {
-			return problem(HttpStatus.TOO_MANY_REQUESTS,
-					"Muitas páginas de vaga foram lidas em pouco tempo. Espere alguns minutos ou abra o link da vaga e cole o texto aqui.");
-		}
+		readLimiter.check(http);
 		return reader.read(request.url())
 			.<ResponseEntity<?>>map(text -> ResponseEntity.ok(new TextResponse(text)))
 			.orElseGet(() -> problem(HttpStatus.UNPROCESSABLE_CONTENT,

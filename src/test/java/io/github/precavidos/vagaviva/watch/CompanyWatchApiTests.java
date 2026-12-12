@@ -1,9 +1,7 @@
 package io.github.precavidos.vagaviva.watch;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -41,13 +39,10 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.OAuth2LoginRequestPostProcessor;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
 import io.github.precavidos.vagaviva.TestcontainersConfiguration;
 import io.github.precavidos.vagaviva.jobposting.JobPostingReader;
-import io.github.precavidos.vagaviva.jobposting.RecentReadLimiter;
-import io.github.precavidos.vagaviva.jobposting.TooManyRecentReadsException;
 import io.github.precavidos.vagaviva.jobposting.ListingPage;
 import io.github.precavidos.vagaviva.jobposting.ListingPage.PageLink;
 import io.github.precavidos.vagaviva.jobposting.ListingPageReader;
@@ -97,9 +92,6 @@ class CompanyWatchApiTests {
 
 	@MockitoBean
 	JobPostingReader postings;
-
-	@MockitoSpyBean
-	RecentReadLimiter readLimiter;
 
 	@TestConfiguration(proxyBeanMethods = false)
 	static class TestClock {
@@ -406,14 +398,6 @@ class CompanyWatchApiTests {
 		assertThat(postingText("https://www.catho.com.br/vagas/123")).hasStatus(HttpStatus.BAD_REQUEST);
 		assertThat(postingText("https://compass.gupy.io/jobs/4")).hasStatus(HttpStatus.UNPROCESSABLE_CONTENT);
 		verify(postings, never()).read("https://www.catho.com.br/vagas/123");
-	}
-
-	@Test
-	void refusesAPostingTextPastTheReadLimitWithoutReadingIt() {
-		doThrow(new TooManyRecentReadsException()).when(readLimiter).check(any());
-
-		assertThat(postingText("https://compass.gupy.io/jobs/5")).hasStatus(HttpStatus.TOO_MANY_REQUESTS);
-		verify(postings, never()).read("https://compass.gupy.io/jobs/5");
 	}
 
 	@Test

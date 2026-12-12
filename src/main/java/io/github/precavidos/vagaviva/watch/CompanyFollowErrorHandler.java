@@ -11,6 +11,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import io.github.precavidos.vagaviva.jobposting.TooManyRecentReadsException;
+
 /**
  * A rejected body holds a career page URL. The answer and the log never repeat
  * it (ADR 0003).
@@ -25,6 +27,12 @@ class CompanyFollowErrorHandler {
 	ProblemDetail invalidBody() {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
 				"Confira o link e o nome (até " + CompanyFollowController.MAX_NAME_LENGTH + " letras) e tente de novo.");
+	}
+
+	@ExceptionHandler(TooManyRecentReadsException.class)
+	ProblemDetail tooManyRecentReads() {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS,
+				"Muitas páginas de vaga foram lidas em pouco tempo. Espere alguns minutos ou abra o link da vaga e cole o texto aqui.");
 	}
 
 	@ExceptionHandler(RuntimeException.class)
