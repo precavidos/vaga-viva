@@ -35,7 +35,7 @@ Em *Repository permissions*:
 
 Em *Subscribe to events*, marque **Pull request**, **Workflow run** e **Issue comment**. Mudar permissões pede que cada conta que já instalou o app aceite as novas na página da instalação; o GitHub avisa o dono da conta.
 
-A documentação do GitHub também lista uma permissão "Repository creation" (write) para criar repositório a partir de modelo. Se ela aparecer no formulário, marque *Read and write*. Se não aparecer, siga sem ela e anote; o teste com o app de verdade vai dizer se falta algo.
+A documentação do GitHub também lista uma permissão "Repository creation" (write) para criar repositório a partir de modelo. Se ela aparecer no formulário, marque *Read and write*. Se não aparecer, siga sem ela: a criação a partir do modelo funcionou com o app real (veja "Confirmado com o app real", abaixo).
 
 Nenhuma permissão de organização ou de conta é necessária.
 
@@ -65,7 +65,7 @@ Sem essas três variáveis, a API sobe normalmente e o webhook responde 503. Com
 
 ## 4. Repositório-modelo
 
-Cada arquétipo tem o seu repositório-modelo, definido em `src/main/resources/archetypes/catalog.json` (hoje `precavidos/vaga-viva-template-java-spring`, `precavidos/vaga-viva-template-typescript-node` e `precavidos/vaga-viva-template-python-fastapi`). Todo modelo precisa ser **público** e ter *Template repository* marcado em *Settings → General*. Eles seguem o contrato do ADR 0005.
+Cada arquétipo tem o seu repositório-modelo, definido em `src/main/resources/archetypes/catalog.json` (um por arquétipo, no campo `templateRepository`). Todo modelo precisa ser **público** e ter *Template repository* marcado em *Settings → General*. Eles seguem o contrato do ADR 0005.
 
 ## 5. Como o aluno usa
 
@@ -80,4 +80,4 @@ As variáveis do Render são `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` e, se o 
 
 ## Confirmado com o app real
 
-O token do aluno cria o repositório a partir de um modelo de outra conta (`precavidos`) com o app instalado só na conta do aluno. Foi assim no repositório de exemplo, criado em 24/11/2026 a partir de `precavidos/vaga-viva-template-java-spring`, e no piloto de 27 e 28/11, com as permissões listadas acima. O plano B (criar na organização do projeto e convidar o aluno) não foi necessário.
+O token do aluno cria o repositório a partir de um modelo de outra conta (`precavidos`) com o app instalado só na conta do aluno, com as permissões da tabela acima. Foi assim no repositório de exemplo, criado em 24/11/2026 a partir de `precavidos/vaga-viva-template-java-spring`, e no piloto de 27 e 28/11. O plano B (criar na organização do projeto e convidar o aluno) não foi necessário.
