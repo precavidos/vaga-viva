@@ -170,9 +170,6 @@
     .cell { display: flex; flex-direction: column; gap: 24px; padding: 32px; min-width: 0; }
     .try { list-style: none; margin: 0; padding: 0; }
     .try .cell { justify-content: space-between; }
-    .try h3 { display: flex; gap: 12px; align-items: baseline; margin: 0 0 12px; }
-    .try .num { font: 600 13px/1 var(--mono); color: var(--ink-2); }
-    .try p { margin: 0; color: var(--ink-2); }
     .try .btn { align-self: flex-start; }
     .cell h3 { display: flex; align-items: center; gap: 12px; }
     .cell p { margin: 8px 0 0; font-size: 15.5px; color: var(--ink-2); max-width: 36em; }
@@ -748,10 +745,10 @@
           <p>A demo está no ar e é de graça. O plano sai sem login; para criar o repositório, você entra com o GitHub. Na primeira visita, a demo pode levar um minuto para abrir.</p>
         </div>
         <ol class="grid c2 try">
-          <li class="cell"><div><h3><span class="num">01</span>Monte um plano a partir de uma vaga</h3><p>Abra a demo, clique em <b>Usar uma vaga de exemplo</b> e depois em <b>Montar meu plano</b>. Também dá para colar uma vaga real: uma de FastAPI recebe o projeto em Python, e uma de NestJS, em TypeScript.</p></div><a class="btn" href="https://vaga-viva-49kj.onrender.com">Abrir a demo <span class="arrow" aria-hidden="true">→</span></a></li>
-          <li class="cell"><div><h3><span class="num">02</span>Crie o repositório no seu GitHub</h3><p>Marque <b>Tenho 18 anos ou mais</b>, clique em <b>Criar meu repositório no GitHub</b> e autorize o app. O repositório chega com o README da vaga, uma issue por missão e os testes vermelhos no Actions.</p></div><a class="btn ghost" href="https://vaga-viva-49kj.onrender.com">Criar pela demo</a></li>
-          <li class="cell"><div><h3><span class="num">03</span>Veja o revisor num pull request real</h3><p>No PR de exemplo, cada push recebeu uma revisão nova: o progresso por missão, os testes que falham, as perguntas e as dicas do <code>/dica</code> em 3 níveis. Nenhuma linha da solução.</p></div><a class="btn ghost" href="https://github.com/davsilvam/vaga-viva-clinic-scheduling/pull/7">Abrir o PR de exemplo</a></li>
-          <li class="cell"><div><h3><span class="num">04</span>Mande uma vaga por e-mail</h3><p>Encaminhe uma vaga para <code>vagas@bueska.resend.app</code>. Em segundos chega a resposta com o plano e um link que abre a demo já preenchida.</p></div><a class="btn ghost" href="mailto:vagas@bueska.resend.app">Encaminhar uma vaga</a></li>
+          <li class="cell"><div><h3><span class="num" aria-hidden="true">01</span>Monte um plano a partir de uma vaga</h3><p>Abra a demo, clique em <b>Usar uma vaga de exemplo</b> e depois em <b>Montar meu plano</b>. Também dá para colar uma vaga real: uma de FastAPI recebe o projeto em Python, e uma de NestJS, em TypeScript.</p></div><a class="btn ghost" href="https://vaga-viva-49kj.onrender.com">Abrir a demo</a></li>
+          <li class="cell"><div><h3><span class="num" aria-hidden="true">02</span>Crie o repositório no seu GitHub</h3><p>No plano, marque <b>Tenho 18 anos ou mais</b> e clique em <b>Criar meu repositório no GitHub</b>. Entre com o GitHub e autorize a instalação do app Vaga Viva na sua conta. O repositório chega com o README da vaga, as missões do plano e os testes que falham rodando no Actions.</p></div></li>
+          <li class="cell"><div><h3><span class="num" aria-hidden="true">03</span>Veja o revisor num pull request real</h3><p>No pull request de exemplo, cada push recebeu uma revisão nova: o progresso por missão, os testes que falham, as perguntas e as dicas do <code>/dica</code> em 3 níveis. Nenhuma linha da solução.</p></div><a class="btn ghost" href="https://github.com/davsilvam/vaga-viva-clinic-scheduling/pull/7">Abrir o pull request de exemplo</a></li>
+          <li class="cell"><div><h3><span class="num" aria-hidden="true">04</span>Mande uma vaga por e-mail</h3><p>Encaminhe uma vaga para <code>vagas@bueska.resend.app</code>. Em segundos chega a resposta com o plano e um link que abre a demo já preenchida.</p></div><a class="btn ghost" href="mailto:vagas@bueska.resend.app">Encaminhar uma vaga</a></li>
         </ol>
       </div>
     </section>
