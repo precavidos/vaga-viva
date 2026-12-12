@@ -36,8 +36,9 @@ import tools.jackson.databind.json.JsonMapper;
 import io.github.precavidos.vagaviva.TestcontainersConfiguration;
 
 @Import(TestcontainersConfiguration.class)
-// A high per-client cap: every request here comes from the same address.
-@SpringBootTest(properties = "vagaviva.job-postings.max-reads-per-client=1000")
+// High read limits: every request here comes from the same address.
+@SpringBootTest(properties = { "vagaviva.job-postings.read-limit.per-client=1000",
+		"vagaviva.job-postings.read-limit.total=1000" })
 @AutoConfigureMockMvc
 @ExtendWith(OutputCaptureExtension.class)
 class JobPostingUrlExtractionApiTests {
@@ -56,6 +57,8 @@ class JobPostingUrlExtractionApiTests {
 
 	private static final String BUSY_MESSAGE = "Muitas páginas sendo lidas agora. Tente de novo em instantes ou cole o texto da vaga.";
 
+	private static final String RECENT_READS_MESSAGE = "Muitas páginas de vaga foram lidas em pouco tempo. Espere alguns minutos ou cole o texto da vaga.";
+
 	private static final JsonMapper JSON = JsonMapper.builder().build();
 
 	@Autowired
@@ -71,7 +74,7 @@ class JobPostingUrlExtractionApiTests {
 	PageReadLimiter limiter;
 
 	@MockitoSpyBean
-	ClientRateLimiter rateLimiter;
+	RecentReadLimiter rateLimiter;
 
 	@MockitoBean
 	RenderedPageReader rendered;
@@ -271,15 +274,15 @@ class JobPostingUrlExtractionApiTests {
 
 	@ParameterizedTest
 	@ValueSource(strings = { "/api/job-postings/extraction/from-url", "/api/job-postings/text-from-url" })
-	void refusesAClientPastItsReadsWithTooManyRequests(String path) {
-		willThrow(new TooManyRequestsException()).given(rateLimiter).check(any());
+	void reportsTooManyRecentReadsAsTooManyRequests(String path) {
+		willThrow(new TooManyRecentReadsException()).given(rateLimiter).check(any());
 
 		MvcTestResult response = postUrl(path, URL);
 
 		assertThat(response).hasStatus(HttpStatus.TOO_MANY_REQUESTS);
 		assertThat(response).bodyJson()
 			.extractingPath("$.detail")
-			.isEqualTo("Você leu muitas páginas de vaga em pouco tempo. Espere alguns minutos ou cole o texto da vaga.");
+			.isEqualTo(RECENT_READS_MESSAGE);
 		verifyNoInteractions(fetcher);
 	}
 

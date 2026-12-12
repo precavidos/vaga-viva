@@ -31,10 +31,10 @@ class JobPostingUrlController {
 
 	private final PageReadLimiter limiter;
 
-	private final ClientRateLimiter rateLimiter;
+	private final RecentReadLimiter rateLimiter;
 
 	JobPostingUrlController(JobPostingReader reader, JobPostingExtractor extractor, PageReadLimiter limiter,
-			ClientRateLimiter rateLimiter) {
+			RecentReadLimiter rateLimiter) {
 		this.reader = reader;
 		this.extractor = extractor;
 		this.limiter = limiter;

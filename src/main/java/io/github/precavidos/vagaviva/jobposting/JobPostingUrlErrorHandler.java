@@ -49,10 +49,10 @@ class JobPostingUrlErrorHandler {
 				"Muitas páginas sendo lidas agora. Tente de novo em instantes ou cole o texto da vaga.");
 	}
 
-	@ExceptionHandler(TooManyRequestsException.class)
-	ProblemDetail tooManyFromClient() {
+	@ExceptionHandler(TooManyRecentReadsException.class)
+	ProblemDetail tooManyRecentReads() {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS,
-				"Você leu muitas páginas de vaga em pouco tempo. Espere alguns minutos ou cole o texto da vaga.");
+				"Muitas páginas de vaga foram lidas em pouco tempo. Espere alguns minutos ou cole o texto da vaga.");
 	}
 
 	/**
