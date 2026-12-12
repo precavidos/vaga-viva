@@ -22,9 +22,12 @@ import jakarta.servlet.http.HttpServletRequest;
  * bounds what one window can spend, whoever asks.</li>
  * </ul>
  *
+ * Both job posting routes and the company-watch posting text share it, so
+ * they share one budget.
+ *
  * The address is kept in memory for the window only and never logged (ADR 0003).
  */
-class RecentReadLimiter {
+public class RecentReadLimiter {
 
 	private final ReadLimitProperties limits;
 
@@ -40,7 +43,7 @@ class RecentReadLimiter {
 	}
 
 	/** Counts one read for the request's client and in total, or throws {@link TooManyRecentReadsException}. */
-	void check(HttpServletRequest request) {
+	public void check(HttpServletRequest request) {
 		Instant now = clock.instant();
 		if (countTotal(now) > limits.total()) {
 			throw new TooManyRecentReadsException();
