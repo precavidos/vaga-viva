@@ -204,6 +204,24 @@ class JunitReportsTests {
 	}
 
 	@Test
+	void refusesAReportThatInflatesPastTheCap() {
+		String bomb = SUREFIRE + " ".repeat((int) JunitReports.MAX_UNCOMPRESSED_BYTES);
+		byte[] zip = zip(Map.of("TEST-a.xml", bomb));
+
+		assertThat(zip.length).as("compressed, it looks harmless").isLessThan(100 * 1024);
+		assertThatThrownBy(() -> JunitReports.read(zip)).isInstanceOf(IllegalArgumentException.class);
+	}
+
+	@Test
+	void refusesReportsThatTogetherInflatePastTheCap() {
+		String padded = SUREFIRE + " ".repeat((int) (JunitReports.MAX_UNCOMPRESSED_BYTES / 3));
+		byte[] zip = zip(Map.of("TEST-a.xml", padded, "TEST-b.xml", padded, "TEST-c.xml", padded, "TEST-d.xml", padded));
+
+		assertThat(JunitReports.read(zip(Map.of("TEST-a.xml", padded))).failed()).hasSize(2);
+		assertThatThrownBy(() -> JunitReports.read(zip)).isInstanceOf(IllegalArgumentException.class);
+	}
+
+	@Test
 	void refusesAZipThatIsNotOne() {
 		assertThat(JunitReports.read("not a zip".getBytes(StandardCharsets.UTF_8)).failed()).isEmpty();
 	}
