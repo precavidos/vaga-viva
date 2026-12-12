@@ -24,11 +24,12 @@ import io.github.precavidos.vagaviva.TestcontainersConfiguration;
 /**
  * The company-watch posting text route spends from the same read budget as the job posting
  * routes, through the whole request chain: real requests, with only the page
- * download stubbed.
+ * download and Firecrawl stubbed. Company watch needs both its secret and a
+ * Firecrawl key to be on.
  */
 @Import(TestcontainersConfiguration.class)
-@SpringBootTest(properties = { "COMPANY_WATCH_SECRET=watch-secret", "vagaviva.job-postings.read-limit.per-client=2",
-		"vagaviva.job-postings.read-limit.total=100" })
+@SpringBootTest(properties = { "COMPANY_WATCH_SECRET=watch-secret", "vagaviva.firecrawl.api-key=fc-test",
+		"vagaviva.job-postings.read-limit.per-client=2", "vagaviva.job-postings.read-limit.total=100" })
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 class PostingTextReadLimitApiTests {
@@ -40,6 +41,9 @@ class PostingTextReadLimitApiTests {
 
 	@MockitoBean
 	JobPostingFetcher fetcher;
+
+	@MockitoBean
+	RenderedPageReader rendered;
 
 	@BeforeEach
 	void pagesCannotBeDownloaded() {
