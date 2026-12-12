@@ -128,11 +128,14 @@ class WebhookDispatcher {
 		String text = comment.path("body").asString("").strip();
 		boolean byPerson = !"Bot".equals(comment.path("user").path("type").asString(""));
 		boolean onPullRequest = payload.path("issue").has("pull_request");
-		if (!"created".equals(payload.path("action").asString("")) || !byPerson || !onPullRequest
+		String repository = payload.path("repository").path("full_name").asString("");
+		// The repository is public: only its owner, the student, may spend the hints.
+		boolean byOwner = repository.indexOf('/') > 0 && repository.substring(0, repository.indexOf('/'))
+			.equalsIgnoreCase(comment.path("user").path("login").asString(""));
+		if (!"created".equals(payload.path("action").asString("")) || !byPerson || !byOwner || !onPullRequest
 				|| !isHintCommand(text)) {
 			return;
 		}
-		String repository = payload.path("repository").path("full_name").asString("");
 		int number = payload.path("issue").path("number").asInt();
 		String token = tokens.forInstallation(payload.path("installation").path("id").asLong());
 		events.activity(repository);

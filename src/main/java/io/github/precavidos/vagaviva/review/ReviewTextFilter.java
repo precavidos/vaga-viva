@@ -33,6 +33,12 @@ public final class ReviewTextFilter {
 	/** A GitHub mention such as {@code @user}; an e-mail address is not one. */
 	private static final Pattern MENTION = Pattern.compile("(?<![\\w.])@[A-Za-z0-9]");
 
+	/**
+	 * A link or an image: a Markdown link or image, an autolink or a bare URL.
+	 * Posted in the app's name, one could send the student anywhere.
+	 */
+	private static final Pattern LINK = Pattern.compile("(?i)\\]\\(|<https?:|https?://|www\\.");
+
 	/** An issue reference such as {@code #2}; "C#" is not one. */
 	private static final Pattern ISSUE_REFERENCE = Pattern.compile("(?<![\\w&])#\\d");
 
@@ -101,7 +107,7 @@ public final class ReviewTextFilter {
 		}
 		String prose = INLINE_CODE.matcher(text).replaceAll("");
 		return !CODE_LINE.matcher(prose).find() && !MENTION.matcher(text).find()
-				&& !ISSUE_REFERENCE.matcher(text).find();
+				&& !ISSUE_REFERENCE.matcher(text).find() && !LINK.matcher(text).find();
 	}
 
 }

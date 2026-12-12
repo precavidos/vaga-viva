@@ -48,6 +48,14 @@ class ReviewTextFilterTests {
 		assertThat(ReviewTextFilter.fromLlm(text)).isEmpty();
 	}
 
+	@ParameterizedTest
+	@ValueSource(strings = { "Veja [este guia](https://exemplo.test/guia) antes de responder.",
+			"Que tal ler ![](https://exemplo.test/x.png) primeiro?", "A resposta está em <https://exemplo.test>.",
+			"Confira https://exemplo.test/resposta e me diga.", "Leia www.exemplo.test e volte." })
+	void refusesLinksFromTheLlm(String text) {
+		assertThat(ReviewTextFilter.fromLlm(text)).isEmpty();
+	}
+
 	@Test
 	void llmTextKeepsTheSentenceButNotTheMention() {
 		assertThat(ReviewTextFilter.fromLlm("O que muda quando a classe recebe @Entity, como no #3?"))

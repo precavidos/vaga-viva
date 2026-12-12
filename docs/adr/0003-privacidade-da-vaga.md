@@ -8,7 +8,7 @@ Quem recebe o e-mail semanal pode seguir até 3 empresas. Do aluno ficam, além 
 
 ## Limite de leituras por link (12/12/2026)
 
-As rotas que leem uma vaga a partir de um link não pedem login, e cada leitura pode gastar um crédito do Firecrawl. Para limitar quantas páginas cada cliente lê, o app guarda em memória o endereço IP de quem pede, só durante a janela de 10 minutos, junto com a contagem. O endereço não vai para o banco nem para os logs e some quando a janela acaba.
+As rotas que leem uma vaga a partir de um link não pedem login, e cada leitura pode gastar um crédito do Firecrawl. Para limitar quantas páginas cada cliente lê, o app guarda em memória o endereço IP de quem pede, só durante a janela de 10 minutos, junto com a contagem. O endereço não vai para o banco nem para os logs, e é apagado na primeira leitura depois que a janela acaba (ou quando o app reinicia). Atrás do proxy do Render, esse endereço vem do cabeçalho `X-Forwarded-For`, que um cliente pode forjar: por isso há também um teto para todos juntos (200 leituras por janela), que nenhum cabeçalho contorna.
 
 ## Consequences
 

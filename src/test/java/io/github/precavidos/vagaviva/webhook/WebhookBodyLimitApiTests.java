@@ -30,10 +30,11 @@ import io.github.precavidos.vagaviva.email.ResendApi;
 
 /**
  * The two anonymous webhooks answer 413 to a body above the limit before the signature is checked and before the
- * controller runs, even when the oversized body is correctly signed. Everything else is left alone.
+ * controller runs, even when the oversized body is correctly signed. Every other API route has its own limit.
  */
 @Import(TestcontainersConfiguration.class)
-@SpringBootTest(properties = { "vagaviva.webhook.max-body-size=1KB", "vagaviva.resend.api-key=re_test",
+@SpringBootTest(properties = { "vagaviva.webhook.max-body-size=1KB",
+		"vagaviva.webhook.max-api-body-size=4KB", "vagaviva.resend.api-key=re_test",
 		"vagaviva.resend.webhook-secret=whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw",
 		"vagaviva.resend.from=Vaga Viva <vaga@vagaviva.dev>", "vagaviva.resend.public-url=https://vagaviva.dev",
 		"vagaviva.github.app.id=1", "vagaviva.github.app.private-key=key",
@@ -80,7 +81,7 @@ class WebhookBodyLimitApiTests {
 	}
 
 	@Test
-	void otherEndpointsAreNotLimited() {
+	void otherEndpointsTakeBodiesWithinTheirOwnLimit() {
 		var response = mvc.post()
 			.uri("/api/project-plans")
 			.contentType(MediaType.APPLICATION_JSON)
@@ -88,6 +89,15 @@ class WebhookBodyLimitApiTests {
 			.exchange();
 
 		assertThat(response.getResponse().getStatus()).isNotEqualTo(HttpStatus.CONTENT_TOO_LARGE.value());
+	}
+
+	@Test
+	void otherEndpointsRefuseABodyAboveTheirOwnLimit() {
+		assertThat(mvc.post()
+			.uri("/api/job-postings/extraction")
+			.contentType(MediaType.APPLICATION_JSON)
+			.content("{\"text\":\"" + "x".repeat(5_000) + "\"}")
+			.exchange()).hasStatus(HttpStatus.CONTENT_TOO_LARGE);
 	}
 
 	private MvcTestResult inbound(String id, String json) {
