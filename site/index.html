@@ -150,6 +150,7 @@
     .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .fact { padding: 28px 24px; border-left: 1px solid var(--line); }
     .fact:first-child { border-left: 0; }
+    .pilot-head { margin: 0; padding: 20px 24px; border-bottom: 1px solid var(--line); font: 600 13px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
     .fact b { display: block; font: 600 40px/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
     .fact span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
 
@@ -517,6 +518,19 @@
         </ul>
       </div>
     </div>
+
+    <!-- Pilot: the real numbers from the 27-28/11 pilot (docs/roteiro-video.md, PROPS.pilot in video/index.html). -->
+    <section class="band-row" id="piloto" aria-labelledby="piloto-titulo">
+      <div class="frame">
+        <p class="pilot-head" id="piloto-titulo">No piloto de 27 e 28/11/2026, com 3 testadores</p>
+        <ul class="facts" style="list-style:none;margin:0;padding:0">
+          <li class="fact"><b>3 de 3</b><span>testadores abriram um pull request no próprio repositório</span></li>
+          <li class="fact"><b>15 min</b><span>em média, da criação do repositório ao primeiro pull request</span></li>
+          <li class="fact"><b>4</b><span>missões concluídas pelos três, com os testes passando</span></li>
+          <li class="fact"><b>9 a 21 min</b><span>do mais rápido ao mais lento, até o primeiro pull request</span></li>
+        </ul>
+      </div>
+    </section>
 
     <!-- How it works: sticky steps. While the section is pinned, scrolling moves the active step down the list, the
          marker square hops to it and the stack of real screens follows. Without JS, below 900px, or with reduced motion
