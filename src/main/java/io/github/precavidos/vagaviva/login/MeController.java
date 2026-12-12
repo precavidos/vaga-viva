@@ -1,5 +1,6 @@
 package io.github.precavidos.vagaviva.login;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,7 +9,10 @@ import org.springframework.web.bind.annotation.RestController;
 import io.github.precavidos.vagaviva.classroom.Teachers;
 import io.github.precavidos.vagaviva.watch.CompanyWatch;
 
-/** Who is signed in, for the top bar and the pages; 401 when nobody is. */
+/**
+ * Who is signed in, for the top bar and the pages; 204 when nobody is, so an anonymous visit logs no failed request in
+ * the browser console.
+ */
 @RestController
 class MeController {
 
@@ -22,10 +26,13 @@ class MeController {
 	}
 
 	@GetMapping("/api/me")
-	Me me(@AuthenticationPrincipal OAuth2User user) {
+	ResponseEntity<Me> me(@AuthenticationPrincipal OAuth2User user) {
+		if (user == null) {
+			return ResponseEntity.noContent().build();
+		}
 		Object attribute = user.getAttribute("login");
 		String login = attribute == null ? user.getName() : attribute.toString();
-		return new Me(login, teachers.teaches(login), companyWatch.enabled());
+		return ResponseEntity.ok(new Me(login, teachers.teaches(login), companyWatch.enabled()));
 	}
 
 	/**

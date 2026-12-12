@@ -264,7 +264,7 @@ const VV = (() => {
   function me({ fresh = false } = {}) {
     if (fresh || !mePromise) {
       mePromise = fetch('/api/me', { headers: { Accept: 'application/json' } }).then(async (response) => {
-        if (response.status === 401) return null;
+        if (response.status === 204 || response.status === 401) return null;
         if (!response.ok) throw new Error(`/api/me answered ${response.status}`);
         return response.json();
       });
