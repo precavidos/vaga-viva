@@ -18,7 +18,7 @@ No **modo turma**, o professor cria uma turma a partir de uma vaga-base, compart
 
 ## Como avaliar
 
-A demo está em **<https://vaga-viva-49kj.onrender.com>**. Se ela estiver parada, a primeira página pode levar até um minuto para abrir.
+A demo está em **<https://vaga-viva-49kj.onrender.com>**. Um monitor externo a chama a intervalos curtos para ela não dormir; se mesmo assim estiver parada, a primeira página leva alguns segundos para abrir.
 
 | Passo | O que fazer | O que observar |
 | --- | --- | --- |

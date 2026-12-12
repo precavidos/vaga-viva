@@ -2,7 +2,7 @@
 
 A API roda no Render a partir do `Dockerfile` da raiz, com o PostgreSQL no Neon. A cada push no `main`, o CI roda os testes e, só se passarem, chama o *deploy hook* do Render. Só uma pessoa do time precisa fazer isto, uma vez.
 
-Os planos gratuitos bastam até a semana 4. No gratuito do Render a API dorme após um tempo sem uso e leva alguns segundos para acordar. Antes da submissão, troque para um plano pago que não dorme (cronograma, semana 4). Confira os limites atuais de cada plano no site do Render e do Neon.
+A demo roda nos planos gratuitos. No gratuito do Render a API dorme após um tempo sem uso e leva alguns segundos para acordar; um monitor externo (UptimeRobot) chama a demo a intervalos curtos para ela não dormir. Para uso com turmas, troque para um plano pago que não dorme. Confira os limites atuais de cada plano no site do Render e do Neon.
 
 ## 1. Banco no Neon
 
