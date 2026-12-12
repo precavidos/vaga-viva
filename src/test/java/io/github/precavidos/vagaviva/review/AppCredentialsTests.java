@@ -51,6 +51,20 @@ class AppCredentialsTests {
 		assertThat(WebhookSignature.isValid("", body, signature)).isFalse();
 	}
 
+	/** The test vector in GitHub's "Validating webhook deliveries" documentation. */
+	@Test
+	void acceptsTheSignatureFromGitHubsDocumentation() {
+		String secret = "It's a Secret to Everybody";
+		byte[] body = "Hello, World!".getBytes(StandardCharsets.UTF_8);
+		String signature = "sha256=757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17";
+
+		assertThat(WebhookSignature.isValid(secret, body, signature)).isTrue();
+		assertThat(WebhookSignature.isValid(secret, "Hello, World?".getBytes(StandardCharsets.UTF_8), signature))
+			.isFalse();
+		assertThat(WebhookSignature.isValid(secret, body, signature.substring(0, signature.length() - 1) + "8"))
+			.isFalse();
+	}
+
 	@Test
 	void signsAnRs256JwtIssuedByTheApp() throws Exception {
 		String jwt = new AppJwt("12345", pkcs8Pem(), Clock.fixed(NOW, ZoneOffset.UTC)).create();

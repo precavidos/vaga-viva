@@ -209,6 +209,23 @@ class CompanyWatchApiTests {
 	}
 
 	@Test
+	void aStudentCannotRenameAnotherStudentsFollow() {
+		subscribe("maria");
+		subscribe("joao");
+		listing(PAGE, "1");
+		long id = followId("maria", PAGE, "Compass UOL");
+
+		assertThat(mvc.patch()
+			.uri("/api/company-follows/" + id)
+			.with(student("joao"))
+			.with(csrf())
+			.contentType(MediaType.APPLICATION_JSON)
+			.content("{\"name\":\"Renomeada\"}")
+			.exchange()).hasStatus(HttpStatus.NOT_FOUND);
+		assertThat(jdbc.sql("select name from company_follow").query(String.class).single()).isEqualTo("Compass UOL");
+	}
+
+	@Test
 	void aPageStaysWhileSomeoneStillFollowsIt() {
 		subscribe("maria");
 		subscribe("joao");
