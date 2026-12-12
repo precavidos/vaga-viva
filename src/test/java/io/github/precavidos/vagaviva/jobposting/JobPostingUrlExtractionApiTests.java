@@ -36,7 +36,8 @@ import tools.jackson.databind.json.JsonMapper;
 import io.github.precavidos.vagaviva.TestcontainersConfiguration;
 
 @Import(TestcontainersConfiguration.class)
-@SpringBootTest
+// A high per-client cap: every request here comes from the same address.
+@SpringBootTest(properties = "vagaviva.job-postings.max-reads-per-client=1000")
 @AutoConfigureMockMvc
 @ExtendWith(OutputCaptureExtension.class)
 class JobPostingUrlExtractionApiTests {
@@ -68,6 +69,9 @@ class JobPostingUrlExtractionApiTests {
 
 	@MockitoSpyBean
 	PageReadLimiter limiter;
+
+	@MockitoSpyBean
+	ClientRateLimiter rateLimiter;
 
 	@MockitoBean
 	RenderedPageReader rendered;
@@ -263,6 +267,20 @@ class JobPostingUrlExtractionApiTests {
 			.bodyJson()
 			.extractingPath("$.detail")
 			.isEqualTo(UNREADABLE_MESSAGE);
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "/api/job-postings/extraction/from-url", "/api/job-postings/text-from-url" })
+	void refusesAClientPastItsReadsWithTooManyRequests(String path) {
+		willThrow(new TooManyRequestsException()).given(rateLimiter).check(any());
+
+		MvcTestResult response = postUrl(path, URL);
+
+		assertThat(response).hasStatus(HttpStatus.TOO_MANY_REQUESTS);
+		assertThat(response).bodyJson()
+			.extractingPath("$.detail")
+			.isEqualTo("Você leu muitas páginas de vaga em pouco tempo. Espere alguns minutos ou cole o texto da vaga.");
+		verifyNoInteractions(fetcher);
 	}
 
 	private MvcTestResult postUrl(String url) {
