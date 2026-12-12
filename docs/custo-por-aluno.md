@@ -39,4 +39,4 @@ Com os US$ 5 de crédito do Hack Brasil, isso dá para cerca de **350 alunos** c
 
 - A amostra é pequena: uma criação e dez chamadas, num único repositório Java.
 - Diffs maiores (o aluno muda muitos arquivos num PR) aumentam a entrada, até o limite de 30 mil caracteres por diff.
-- Os números do piloto vão substituir a suposição de "3 pushes e 2 dicas por missão".
+- O piloto de 27 e 28/11, com 3 testadores, mediu outras coisas (quem abriu PR, o tempo até o primeiro PR e as missões concluídas), não o custo por aluno nem quantos pushes e dicas cada missão leva. A suposição de "3 pushes e 2 dicas por missão" continua sem medição.

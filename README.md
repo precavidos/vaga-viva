@@ -25,7 +25,7 @@ A demo está em **<https://vaga-viva-49kj.onrender.com>**. Um monitor externo a 
 | 1. Vaga → plano, sem login | Abra a demo, clique em **Usar uma vaga de exemplo** e depois em **Montar meu plano**. Também dá para colar uma vaga real: uma de FastAPI recebe o projeto em Python, e uma de NestJS, o projeto em TypeScript. | As competências marcadas no texto da vaga, o nível, as 5 ou 6 missões e o aviso de cobertura da stack. |
 | 2. Plano → repositório | Marque **Tenho 18 anos ou mais** e clique em **Criar meu repositório no GitHub**. Entre com o GitHub e autorize a instalação do app Vaga Viva na sua conta. | O repositório no seu GitHub, com o README sobre a vaga, uma issue por missão (cada uma com o link para o contrato) e os testes vermelhos no Actions. |
 | 3. O revisor, sem precisar programar | Abra o PR de exemplo [davsilvam/vaga-viva-clinic-scheduling#7](https://github.com/davsilvam/vaga-viva-clinic-scheduling/pull/7). | Cada push recebe uma revisão nova, com a anterior encolhida: progresso por missão, testes que falham, perguntas, e as dicas do `/dica` em 3 níveis. Nenhuma linha de código da solução. |
-| 4. O revisor no seu repositório | No repositório do passo 2, abra um PR com qualquer mudança. Espere o workflow **Vaga Viva** terminar e comente `/dica`. | A revisão chega no PR e por e-mail, como notificação do GitHub. Cada `/dica` aprofunda a anterior. |
+| 4. O revisor no seu repositório | No repositório do passo 2, abra um PR com qualquer mudança. Espere o workflow **Vaga Viva** terminar e comente `/dica` (só o dono do repositório recebe dicas, e aqui o dono é você). | A revisão chega no PR e por e-mail, como notificação do GitHub. Cada `/dica` aprofunda a anterior. |
 | 5. Vaga por e-mail | Encaminhe uma vaga para `vagas@bueska.resend.app`. | Em segundos, chega a resposta com o plano e um link que abre a página já preenchida. |
 | 6. Modo turma | Só professores autorizados criam turmas. Para testar, abra uma issue neste repositório com o seu login do GitHub, e o time libera o acesso. | A turma com link de convite, o painel com a missão de cada aluno e a ficha com os testes que falham e a última pergunta do revisor. |
 
@@ -44,7 +44,10 @@ sequenceDiagram
     A->>F: cola a vaga (ou encaminha por e-mail, via Resend)
     F->>API: POST /api/job-postings/extraction
     API->>API: competências (vocabulário fechado), nível e arquétipo
-    API-->>F: plano: 5 ou 6 missões, compatibilidade com a stack
+    API-->>F: leitura da vaga e compatibilidade com a stack
+    F->>API: POST /api/project-plans
+    API->>API: regras fixas escolhem e ordenam as missões
+    API-->>F: plano: 5 ou 6 missões
     A->>F: entra com GitHub e confirma 18+
     F->>API: POST /api/student-repositories
     API->>LLM: dados do plano (nunca o texto da vaga)
@@ -112,12 +115,13 @@ Em `src/main/java/io/github/precavidos/vagaviva/`:
 | `plan` | Catálogo de missões e regras determinísticas que montam o plano. |
 | `writing` | Textos do README e das missões pelo Claude, com textos padrão de reserva. |
 | `provisioning` | Cria o repositório do aluno, grava o plano, o README e as issues; exige a confirmação de 18+. |
-| `review` | Webhooks, leitura do relatório JUnit, revisor socrático, dicas em 3 níveis e o filtro anti-código. |
+| `review` | Autenticação do GitHub App e webhook do GitHub (assinatura conferida), leitura do relatório JUnit, revisor socrático, dicas em 3 níveis e o filtro anti-código. O webhook do Resend fica em `email`. |
 | `classroom` | Turmas, convites, matrícula com consentimento, progresso, painel e resumo semanal do professor. |
 | `email` | Vagas recebidas por e-mail (webhook assinado do Resend), e-mail semanal e descadastro. |
 | `watch` | Empresas que o aluno segue: lê as páginas de vagas no domingo à noite e leva as vagas novas de tecnologia ao e-mail de segunda. |
-| `login` | Segurança: login com GitHub por OAuth, sessão em memória, CSRF. |
-| `webhook` | Limite de tamanho do corpo dos webhooks. |
+| `login` | Configuração de segurança de todo o app (`SecurityConfig`): login com GitHub por OAuth, sessão em memória, rotas que pedem login e CSRF; e `/api/me`, quem está logado. |
+| `webhook` | Limites de tamanho do corpo em todas as rotas `/api`: 256 KB, e 1 MB nos dois webhooks (GitHub e Resend). |
+| `web` | `Pages`, usado pelos controladores de páginas dos outros pacotes: entrega o HTML de cada página pela rota própria e redireciona as rotas antigas, mantendo a query string. |
 | `github` | Cliente da API do GitHub. |
 | `database` | Converte as URLs do Neon para o formato JDBC. |
 
@@ -188,6 +192,20 @@ O Vaga Viva é para **maiores de 18 anos**: toda rota que cria um repositório e
 | GitHub | O repositório do aluno, as issues e os comentários do app, na conta do próprio aluno. |
 
 > Este é um resumo técnico do que o código faz, não uma avaliação jurídica nem aconselhamento legal.
+
+## Segurança
+
+O que o código faz hoje:
+
+- **Webhooks assinados.** O do GitHub só é aceito com a assinatura `X-Hub-Signature-256` (HMAC com `GITHUB_WEBHOOK_SECRET`); o do Resend, com a assinatura Svix (`RESEND_WEBHOOK_SECRET`).
+- **Tamanho do corpo.** Toda rota `/api` recusa corpo acima de 256 KB antes de lê-lo; os dois webhooks aceitam até 1 MB (pacote `webhook`).
+- **Links de vaga (SSRF).** A página só é baixada de endereços públicos, conferidos no IP a que o app de fato se conecta, e cada redirecionamento é conferido de novo. Só `http` e `https`, nas portas 80 e 443, com até 3 redirecionamentos, 2 MB e 8 segundos no total. Endereços IPv6 que carregam um IPv4 (compatível, NAT64, 6to4) são julgados pelo IPv4 ([`AddressPolicy`](src/main/java/io/github/precavidos/vagaviva/jobposting/AddressPolicy.java)).
+- **Limite de leituras.** Ler vagas por link aceita 20 leituras por cliente e 200 no total a cada 10 minutos.
+- **CSRF** nas rotas com sessão que mudam estado. As rotas abertas não usam sessão, e as chamadas de fora têm a própria credencial (assinatura, segredo ou token de descadastro).
+- **Cookie de sessão** `Secure`, `HttpOnly` e `SameSite=Lax`. O token do GitHub do aluno fica só na sessão, em memória no servidor, nunca no banco nem no log ([ADR 0003](docs/adr/0003-privacidade-da-vaga.md)).
+- **Rotas agendadas** (e-mail semanal, resumo do professor, leitura das empresas seguidas) exigem um segredo compartilhado, comparado em tempo constante; sem o segredo configurado, ficam desligadas.
+- **Revisor e dicas** não publicam código, menções nem links: todo texto do LLM passa pelo [`ReviewTextFilter`](src/main/java/io/github/precavidos/vagaviva/review/ReviewTextFilter.java), e o que vem do repositório do aluno é neutralizado antes de entrar num comentário. Só o dono do repositório pode pedir `/dica`.
+- **O texto da vaga nunca vai para um LLM**: o Claude recebe só os dados do plano.
 
 ## Como rodar localmente
 

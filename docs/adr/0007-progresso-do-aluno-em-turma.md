@@ -12,7 +12,7 @@ Só para quem entra numa turma e consente:
 - se o aluno concluiu todas as missões e a hora da última atividade;
 - os nomes dos testes que falham e as mensagens filtradas;
 - a última pergunta do revisor e o link do último PR;
-- a contagem de dicas pedidas por missão: o campo existe, mas só passa a ser preenchido quando a função de dicas existir (Tarefa 10);
+- a contagem de dicas pedidas por missão, somada a cada `/dica` respondido;
 - na turma: o login do GitHub do professor e, se ele consentir, o e-mail e a hora do consentimento.
 
 O texto da vaga-base continua sem ser gravado: a turma guarda só ids de arquétipo, missões, motivos, competências e tecnologias. O código do aluno também não é gravado.
