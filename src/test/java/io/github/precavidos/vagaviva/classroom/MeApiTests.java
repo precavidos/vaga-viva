@@ -34,7 +34,7 @@ class MeApiTests {
 
 	@Test
 	void nobodyIsSignedIn() {
-		assertThat(mvc.get().uri("/api/me")).hasStatus(HttpStatus.UNAUTHORIZED);
+		assertThat(mvc.get().uri("/api/me")).hasStatus(HttpStatus.NO_CONTENT);
 	}
 
 	@Test

@@ -32,7 +32,7 @@ class SecurityConfig {
 				// The scheduled workflow sends a shared secret instead of a session.
 				.requestMatchers(api.matcher(HttpMethod.POST, "/api/classrooms/weekly-summaries"))
 				.permitAll()
-				.requestMatchers(api.matcher("/api/me"), api.matcher("/api/student-repositories/**"),
+				.requestMatchers(api.matcher("/api/student-repositories/**"),
 						api.matcher("/api/classrooms/**"), api.matcher("/api/weekly-email"),
 						api.matcher("/api/company-follows"), api.matcher("/api/company-follows/**"))
 				.authenticated()

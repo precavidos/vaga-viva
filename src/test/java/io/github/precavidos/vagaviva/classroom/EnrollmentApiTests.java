@@ -212,7 +212,7 @@ class EnrollmentApiTests {
 
 		assertThat(withoutToken).hasStatus(HttpStatus.FORBIDDEN);
 		assertThat(withToken).hasStatus(HttpStatus.UNAUTHORIZED);
-		assertThat(mvc.get().uri("/api/me")).hasStatus(HttpStatus.UNAUTHORIZED);
+		assertThat(mvc.get().uri("/api/me")).hasStatus(HttpStatus.NO_CONTENT);
 	}
 
 	private String newClassroom() {

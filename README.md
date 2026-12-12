@@ -119,7 +119,7 @@ Em `src/main/java/io/github/precavidos/vagaviva/`:
 | `classroom` | Turmas, convites, matrícula com consentimento, progresso, painel e resumo semanal do professor. |
 | `email` | Vagas recebidas por e-mail (webhook assinado do Resend), e-mail semanal e descadastro. |
 | `watch` | Empresas que o aluno segue: lê as páginas de vagas no domingo à noite e leva as vagas novas de tecnologia ao e-mail de segunda. |
-| `login` | Configuração de segurança de todo o app (`SecurityConfig`): login com GitHub por OAuth, sessão em memória, rotas que pedem login e CSRF; e `/api/me`, quem está logado. |
+| `login` | Configuração de segurança de todo o app (`SecurityConfig`): login com GitHub por OAuth, sessão em memória, rotas que pedem login e CSRF; e `/api/me`, quem está logado (204 sem login). |
 | `webhook` | Limites de tamanho do corpo em todas as rotas `/api`: 256 KB, e 1 MB nos dois webhooks (GitHub e Resend). |
 | `web` | `Pages`, usado pelos controladores de páginas dos outros pacotes: entrega o HTML de cada página pela rota própria e redireciona as rotas antigas, mantendo a query string. |
 | `github` | Cliente da API do GitHub. |
