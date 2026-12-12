@@ -4,7 +4,7 @@
 
 ## Para quem é
 
-- Estudantes de tecnologia que buscam o primeiro emprego e precisam de um projeto que mostre as competências que a vaga pede.
+- Alunos de tecnologia que buscam o primeiro emprego e precisam de um projeto que mostre as competências que a vaga pede.
 - Professores e instituições que querem acompanhar uma turma inteira a partir de uma vaga-base.
 
 ## Como funciona
@@ -13,7 +13,7 @@
 2. O Vaga Viva reconhece as competências num vocabulário fechado (baseado na ESCO), define o nível e monta um plano de 5 ou 6 missões, com regras fixas.
 3. Um GitHub App cria o repositório na conta do aluno, em Java com Spring Boot, TypeScript com NestJS ou Python com FastAPI. Cada missão vira uma issue, com testes que falham até ela ser implementada.
 4. A cada pull request, o revisor comenta com perguntas sobre o teste que falha. Com /dica, o aluno recebe dicas em 3 níveis, sem código da solução. Quem decide se a missão está pronta são os testes.
-5. No modo turma, o professor acompanha num painel a missão de cada aluno, quem está travado e por quê, e recebe um resumo semanal por e-mail.
+5. No modo turma, o professor acompanha num painel a missão de cada aluno, quem está travado e por quê, e recebe, se pedir, um resumo semanal por e-mail.
 
 ## Piloto
 
