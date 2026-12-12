@@ -11,4 +11,4 @@ As competências de uma vaga são mapeadas para um vocabulário fechado (a ESCO 
 
 - Tecnologias só são reconhecidas pelo nome ou por termos listados: “Java” não casa com “JavaScript”, e termos ambíguos ficam de fora. O erro aceito é deixar de reconhecer uma tecnologia, nunca inventar uma.
 - Ampliar a cobertura significa editar o vocabulário, não ajustar um prompt.
-- A licença CC BY da ESCO exige atribuição. Ainda falta confirmar com a organização se os dados podem vir do Trilha ou precisam ser baixados de novo.
+- A licença CC BY 4.0 da ESCO exige atribuição, que está no README. Os rótulos ESCO vêm da API oficial e são conferidos com `scripts/esco/refresh_labels.py`, sem depender de outra base.

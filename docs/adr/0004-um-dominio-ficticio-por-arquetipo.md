@@ -1,6 +1,6 @@
 # Um domínio fictício por arquétipo
 
-Cada arquétipo tem um único domínio fictício fixo; no Java/Spring, é o agendamento de clínica. O plano do projeto varia quais missões entram e em que ordem, não o negócio. Os testes JUnit do repositório-modelo usam entidades concretas (pacientes, consultas), então cada domínio a mais exigiria outro repositório-modelo, com seus testes e sua solução de referência, todos validados de novo.
+Cada arquétipo tem um único domínio fictício fixo; nos três arquétipos de hoje (Java, TypeScript e Python), é o mesmo: o agendamento de clínica. O plano do projeto varia quais missões entram e em que ordem, não o negócio. Os testes do repositório-modelo usam entidades concretas (pacientes, consultas), então cada domínio a mais exigiria outro repositório-modelo, com seus testes e sua solução de referência, todos validados de novo.
 
 ## Considered Options
 
