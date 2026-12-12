@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vaga Viva: uma vaga real vira um projeto no seu GitHub</title>
   <meta name="description" content="O aluno cola uma vaga real e recebe no GitHub um projeto de estudo sob medida, com missões e testes, e um revisor que pergunta em vez de dar a resposta.">
-  <meta property="og:title" content="Vaga Viva">
+  <meta property="og:title" content="Vaga Viva: uma vaga real vira um projeto no seu GitHub">
   <meta property="og:description" content="Aprender fazendo com vagas reais, com um revisor que não dá a resposta.">
   <link rel="canonical" href="https://precavidos.github.io/vaga-viva/">
   <meta property="og:type" content="website">
@@ -13,6 +13,10 @@
   <meta property="og:site_name" content="Vaga Viva">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="https://precavidos.github.io/vaga-viva/media/aluno-poster.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Tela do Vaga Viva com a vaga de exemplo lida e o plano de missões do aluno.">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -28,12 +32,14 @@
     "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
     "sameAs": ["https://github.com/precavidos/vaga-viva"],
     "installUrl": "https://vaga-viva-49kj.onrender.com",
-    "image": "https://precavidos.github.io/vaga-viva/media/aluno-poster.jpg"
+    "image": "https://precavidos.github.io/vaga-viva/media/aluno-poster.jpg",
+    "author": { "@type": "Organization", "name": "precavidos", "url": "https://github.com/precavidos" }
   }
   </script>
   <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='%2333c47a' stroke-width='3.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="media/aluno-poster.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -144,12 +150,12 @@
     .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     .hero .hint { margin: 14px 0 0; font-size: 14px; color: var(--ink-2); }
     .hero .window { margin: clamp(40px, 7vh, 64px) auto 0; max-width: 1040px; text-align: left; }
-    /* The entrance, once on load (DESIGN.md 3, rise). Without JS or with reduced motion it is already in place. */
-    .js .hero [data-enter] { opacity: 0; transform: translateY(10px); transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); }
+    /* The entrance, once on load (DESIGN.md 3, rise). Without JS or with reduced motion it is already in place.
+       The title and the lead (data-enter 1 and 2) are visible from the first paint, so they never wait on it. */
+    .js .hero [data-enter="3"], .js .hero [data-enter="4"] { opacity: 0; transform: translateY(10px); transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); }
     .js .hero.is-in [data-enter] { opacity: 1; transform: none; }
-    .js .hero.is-in [data-enter="2"] { transition-delay: 80ms; }
-    .js .hero.is-in [data-enter="3"] { transition-delay: 160ms; }
-    .js .hero.is-in [data-enter="4"] { transition-delay: 260ms; }
+    .js .hero.is-in [data-enter="3"] { transition-delay: 80ms; }
+    .js .hero.is-in [data-enter="4"] { transition-delay: 180ms; }
     .js .hero:not(.is-in) h1 mark { background-size: 0% 100%; }
 
     /* The window: a real recording or screen of the app, a thin bar with the address and the pause control.
@@ -180,6 +186,7 @@
     .sec-head { padding: clamp(64px, 10vh, 104px) 24px 48px; text-align: center; }
     .sec-head h2 { max-width: 18em; margin: 0 auto; }
     .sec-head p { margin: 16px auto 0; color: var(--ink-2); max-width: 38em; font-size: 18px; }
+    .sec-head p.audience strong { color: var(--ink); }
     .grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); border-top: 1px solid var(--line); }
     .grid > * { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .grid.c2 > :nth-child(2n), .grid.c3 > :nth-child(3n) { border-right: 0; }
@@ -518,7 +525,7 @@
             <a class="btn" href="https://vaga-viva-49kj.onrender.com">Testar com uma vaga <span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn ghost" href="#experimente">Ver o passo a passo</a>
           </div>
-          <p class="hint">Sem login até criar o repositório. Na primeira visita, a demo pode levar um minuto para abrir.</p>
+          <p class="hint">Sem login até criar o repositório. Na primeira visita, a demo pode levar alguns segundos para abrir.</p>
         </div>
         <div class="window" data-enter="4" data-video>
           <div class="win-bar">
@@ -544,6 +551,17 @@
         </ul>
       </div>
     </div>
+
+    <!-- Problem and audience: why the project exists and who it is for. -->
+    <section class="band-row" id="problema" aria-labelledby="problema-titulo">
+      <div class="frame">
+        <div class="sec-head">
+          <h2 id="problema-titulo">Experiência pedida na vaga, projeto que não se parece com ela.</h2>
+          <p>Quem busca o primeiro emprego em tecnologia ouve que falta experiência, e os projetos de curso raramente se parecem com uma vaga real. O Vaga Viva transforma a vaga em um projeto no GitHub do aluno, com testes e um revisor que pergunta em vez de dar a resposta.</p>
+          <p class="audience"><strong>Para quem é:</strong> alunos de tecnologia que buscam o primeiro emprego, e professores de cursos técnicos e de graduação que querem acompanhar a turma.</p>
+        </div>
+      </div>
+    </section>
 
     <!-- Pilot: the real numbers from the 27-28/11 pilot (docs/roteiro-video.md, PROPS.pilot in video/index.html). -->
     <section class="band-row" id="piloto" aria-labelledby="piloto-titulo">
@@ -778,7 +796,7 @@
       <div class="frame">
         <div class="sec-head">
           <h2 id="experimente-titulo">Experimente o Vaga Viva em quatro passos.</h2>
-          <p>A demo está no ar e é de graça. O plano sai sem login; para criar o repositório, você entra com o GitHub. Na primeira visita, a demo pode levar um minuto para abrir.</p>
+          <p>A demo está no ar e é de graça. O plano sai sem login; para criar o repositório, você entra com o GitHub. Na primeira visita, a demo pode levar alguns segundos para abrir.</p>
         </div>
         <ol class="grid c2 try">
           <li class="cell"><div><h3><span class="num" aria-hidden="true">01</span>Monte um plano a partir de uma vaga</h3><p>Abra a demo, clique em <b>Usar uma vaga de exemplo</b> e depois em <b>Montar meu plano</b>. Também dá para colar uma vaga real: uma de FastAPI recebe o projeto em Python, e uma de NestJS, em TypeScript.</p></div><a class="btn ghost" href="https://vaga-viva-49kj.onrender.com">Abrir a demo</a></li>
