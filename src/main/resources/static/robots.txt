@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://precavidos.github.io/vaga-viva/sitemap.xml
