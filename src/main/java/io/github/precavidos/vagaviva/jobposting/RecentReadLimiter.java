@@ -45,6 +45,9 @@ public class RecentReadLimiter {
 	/** Counts one read for the request's client and in total, or throws {@link TooManyRecentReadsException}. */
 	public void check(HttpServletRequest request) {
 		Instant now = clock.instant();
+		// Addresses are kept only while their window lasts (ADR 0003). Live windows are bounded by the total cap,
+		// so this stays a short walk.
+		perClient.values().removeIf((w) -> !now.isBefore(w.end()));
 		if (countTotal(now) > limits.total()) {
 			throw new TooManyRecentReadsException();
 		}
@@ -52,10 +55,11 @@ public class RecentReadLimiter {
 		if (counted.reads() > limits.perClient()) {
 			throw new TooManyRecentReadsException();
 		}
-		if (perClient.size() > limits.total()) {
-			// More clients than reads allowed in total: drop the windows that have ended.
-			perClient.values().removeIf((w) -> !now.isBefore(w.end()));
-		}
+	}
+
+	/** How many client addresses are held now. */
+	int clientsHeld() {
+		return perClient.size();
 	}
 
 	private synchronized int countTotal(Instant now) {

@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import java.util.Set;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ReadListener;
@@ -19,8 +20,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * Keeps an anonymous webhook from loading an arbitrarily large body into the heap
- * before its signature is checked. A {@code Content-Length} above the limit is
+ * Keeps a request from loading an arbitrarily large body into the heap: an
+ * anonymous webhook before its signature is checked, and any other API route
+ * before its JSON is parsed. A {@code Content-Length} above the limit is
  * answered with a 413 without reading anything; otherwise at most limit + 1 bytes
  * are read, so a chunked body or a wrong {@code Content-Length} cannot get past it
  * either. The controller then sees the same bytes it would have read itself.
@@ -30,8 +32,21 @@ final class BodyLimitFilter extends OncePerRequestFilter {
 
 	private final int maxBytes;
 
+	private final Set<String> skippedPaths;
+
 	BodyLimitFilter(int maxBytes) {
+		this(maxBytes, Set.of());
+	}
+
+	/** {@code skippedPaths} are left to another, looser limit. */
+	BodyLimitFilter(int maxBytes, Set<String> skippedPaths) {
 		this.maxBytes = maxBytes;
+		this.skippedPaths = Set.copyOf(skippedPaths);
+	}
+
+	@Override
+	protected boolean shouldNotFilter(HttpServletRequest request) {
+		return skippedPaths.contains(request.getRequestURI());
 	}
 
 	@Override

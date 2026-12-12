@@ -190,6 +190,15 @@ class WebhookRoutingTests {
 	}
 
 	@Test
+	void ignoresAHintRequestFromSomeoneOtherThanTheRepositoryOwner() {
+		dispatch("issue_comment", issueComment("created", "/dica", "User", true).replace("\"login\": \"maria\"",
+				"\"login\": \"joao\""));
+
+		assertThat(hintRequests).isEmpty();
+		verify(github, never()).pullRequest(anyString(), anyString(), anyInt());
+	}
+
+	@Test
 	void capsAVeryLargeDiff() {
 		when(github.pullRequestDiff("ghs_installation_99", REPO, 3)).thenReturn("x".repeat(100_000));
 

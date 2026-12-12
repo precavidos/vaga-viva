@@ -15,6 +15,9 @@ spring:
     clients:
       # GitHub redirects artifact downloads to a storage host: following by hand keeps the token away from it.
       redirects: dont-follow
+      # Clients built from the shared builder (GitHub) never wait forever; Firecrawl, Anthropic and Resend set their own.
+      connect-timeout: 5s
+      read-timeout: 30s
   security:
     oauth2:
       client:
@@ -32,6 +35,9 @@ server:
     session:
       cookie:
         same-site: lax
+        # The session holds the student's GitHub token: never send it over plain http. Browsers still accept it on
+        # http://localhost.
+        secure: true
 
 management:
   endpoints:
@@ -62,6 +68,8 @@ vagaviva:
   webhook:
     # Largest body the anonymous webhooks (GitHub, Resend) accept; bigger gets a 413 before it is read.
     max-body-size: 1MB
+    # Every other API route takes small JSON: a larger body is refused before it is parsed.
+    max-api-body-size: 256KB
   classroom:
     stuck-after: 3d
     idle-after: 5d

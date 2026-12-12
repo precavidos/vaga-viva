@@ -1,5 +1,6 @@
 package io.github.precavidos.vagaviva.jobposting;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -53,6 +54,16 @@ class RecentReadLimiterTests {
 		clock.advance(Duration.ofMinutes(10));
 
 		assertThatCode(() -> limiter.check(from("203.0.113.7"))).doesNotThrowAnyException();
+	}
+
+	@Test
+	void forgetsAClientOnceItsWindowEnds() {
+		limiter.check(from("203.0.113.7"));
+
+		clock.advance(Duration.ofMinutes(10));
+		limiter.check(from("198.51.100.4"));
+
+		assertThat(limiter.clientsHeld()).isEqualTo(1);
 	}
 
 	private static MockHttpServletRequest from(String address) {
