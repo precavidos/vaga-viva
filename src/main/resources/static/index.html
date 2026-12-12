@@ -3,7 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vaga Viva</title>
+  <title>Vaga Viva: cole uma vaga e receba um projeto no seu GitHub</title>
+  <meta name="description" content="O aluno cola uma vaga real e recebe no GitHub um projeto de estudo sob medida, com missões e testes, e um revisor que pergunta em vez de dar a resposta. O plano sai sem login.">
+  <link rel="canonical" href="https://vaga-viva-49kj.onrender.com/">
+  <meta property="og:title" content="Vaga Viva: cole uma vaga e receba um projeto no seu GitHub">
+  <meta property="og:description" content="O aluno cola uma vaga real e recebe no GitHub um projeto de estudo sob medida, com missões e testes, e um revisor que pergunta em vez de dar a resposta. O plano sai sem login.">
+  <meta property="og:url" content="https://vaga-viva-49kj.onrender.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vaga Viva">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://precavidos.github.io/vaga-viva/media/aluno-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vaga Viva: cole uma vaga e receba um projeto no seu GitHub">
+  <meta name="twitter:description" content="O aluno cola uma vaga real e recebe no GitHub um projeto de estudo sob medida, com missões e testes, e um revisor que pergunta em vez de dar a resposta. O plano sai sem login.">
+  <meta name="twitter:image" content="https://precavidos.github.io/vaga-viva/media/aluno-poster.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='%2333c47a' stroke-width='3.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -45,6 +59,7 @@
           <button type="button" class="link small" id="sample">Usar uma vaga de exemplo</button>
           <button type="submit" class="btn" id="plan-button">Montar meu plano <span class="arrow" data-icon="arrow"></span></button>
         </div>
+        <p class="privacy"><span data-icon="check"></span><span>O plano sai sem login; o GitHub só entra para criar o repositório.</span></p>
         <p class="privacy"><span data-icon="lock"></span><span>O texto da vaga não fica guardado no servidor. Enquanto você entra no GitHub, ele fica só neste navegador e é apagado assim que o repositório é criado.</span></p>
         <p class="privacy"><span data-icon="mail"></span><span>Recebeu a vaga por e-mail? Encaminhe para <a href="mailto:vagas@bueska.resend.app">vagas@bueska.resend.app</a> e receba o plano na hora, com um link que abre esta página já preenchida.</span></p>
       </form>
@@ -66,7 +81,7 @@
       <div class="stack lg">
         <div class="card stack">
           <div class="row between">
-            <h1 id="read-title" tabindex="-1" style="font-size:28px;line-height:1.1">Lendo a vaga</h1>
+            <h2 id="read-title" tabindex="-1" style="font-size:28px;line-height:1.1">Lendo a vaga</h2>
             <button type="button" class="link small" id="skip">Pular a animação</button>
           </div>
           <div class="findings" id="findings"></div>
@@ -80,7 +95,7 @@
 
         <div id="plan-ready" class="stack lg" hidden>
           <div class="stack">
-            <h2 id="plan-title" tabindex="-1"></h2>
+            <h2 id="plan-title" tabindex="-1">Seu plano</h2>
             <p class="muted" id="plan-summary"></p>
           </div>
           <ol class="missions stagger" id="missions"></ol>
@@ -123,7 +138,7 @@
         <div id="repo-ready" class="stack lg" hidden>
           <div class="stack">
             <span class="big-check" data-icon="check"></span>
-            <h1 id="repo-title" tabindex="-1">Seu repositório está <mark>pronto</mark>.</h1>
+            <h2 id="repo-title" tabindex="-1">Seu repositório está <mark>pronto</mark>.</h2>
             <p class="lead">Comece pela Missão 1. Quando abrir um PR, o revisor responde com perguntas, e você pode pedir uma dica comentando <span class="mono">/dica</span>.</p>
           </div>
           <div id="repo-panel"></div>
@@ -138,6 +153,10 @@
     </div>
   </div>
 </main>
+<footer class="wrap row small" style="gap:24px;padding-bottom:32px">
+  <a href="https://precavidos.github.io/vaga-viva/">Conheça o Vaga Viva</a>
+  <a href="https://github.com/precavidos/vaga-viva">Código no GitHub</a>
+</footer>
 
 <script src="/vv.js"></script>
 <script src="/vv-motion.js"></script>

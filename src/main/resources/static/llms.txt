@@ -1,0 +1,27 @@
+# Vaga Viva
+
+> Uma vaga de emprego real vira um projeto de estudo no GitHub do aluno: missões em ordem de dificuldade, testes que falham até o aluno implementar e um revisor que faz perguntas em vez de dar a resposta. Projeto da trilha Acesso à educação do Hack Brasil 2026, com código aberto.
+
+## Para quem é
+
+- Alunos de tecnologia que buscam o primeiro emprego e precisam de um projeto que mostre as competências que a vaga pede.
+- Professores e instituições que querem acompanhar uma turma inteira a partir de uma vaga-base.
+
+## Como funciona
+
+1. O aluno cola o texto ou o link de uma vaga, ou encaminha a vaga por e-mail para vagas@bueska.resend.app. A vaga é lida em memória e não fica guardada.
+2. O Vaga Viva reconhece as competências num vocabulário fechado (baseado na ESCO), define o nível e monta um plano de 5 ou 6 missões, com regras fixas.
+3. Um GitHub App cria o repositório na conta do aluno, em Java com Spring Boot, TypeScript com NestJS ou Python com FastAPI. Cada missão vira uma issue, com testes que falham até ela ser implementada.
+4. A cada pull request, o revisor comenta com perguntas sobre o teste que falha. Com /dica, o aluno recebe dicas em 3 níveis, sem código da solução. Quem decide se a missão está pronta são os testes.
+5. No modo turma, o professor acompanha num painel a missão de cada aluno, quem está travado e por quê, e recebe, se pedir, um resumo semanal por e-mail.
+
+## Piloto
+
+Em 27 e 28/11/2026, com 3 testadores: os 3 abriram um pull request, cerca de 15 minutos depois de criar o repositório, e juntos concluíram 4 missões.
+
+## Links
+
+- [Landing](https://precavidos.github.io/vaga-viva/): o que o produto faz, com gravações das telas.
+- [Demo](https://vaga-viva-49kj.onrender.com): cole uma vaga e veja o plano, sem login.
+- [Código](https://github.com/precavidos/vaga-viva): o repositório, com README, decisões técnicas (ADRs) e testes.
+- [PR de exemplo](https://github.com/davsilvam/vaga-viva-clinic-scheduling/pull/7): o revisor e as dicas num pull request real.
