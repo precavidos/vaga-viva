@@ -6,6 +6,10 @@ O texto da vaga é lido em memória e descartado depois da geração do plano; g
 
 Quem recebe o e-mail semanal pode seguir até 3 empresas. Do aluno ficam, além do que já estava acima, o link da página de vagas de cada empresa e o nome que ele deu a ela; o descadastro do e-mail semanal apaga tudo isso. Das páginas seguidas ficam só dados públicos, sem ligação com o aluno: o link da página e os links e títulos das vagas listadas nela. O título vem do texto do link na lista, nunca do texto da vaga, que continua lido só em memória.
 
+## Limite de leituras por link (12/12/2026)
+
+As rotas que leem uma vaga a partir de um link não pedem login, e cada leitura pode gastar um crédito do Firecrawl. Para limitar quantas páginas cada cliente lê, o app guarda em memória o endereço IP de quem pede, só durante a janela de 10 minutos, junto com a contagem. O endereço não vai para o banco nem para os logs e some quando a janela acaba.
+
 ## Consequences
 
 - Não dá para regerar um plano a partir da vaga original: o aluno precisa colar a vaga de novo.

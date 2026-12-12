@@ -71,6 +71,12 @@ vagaviva:
     # Students follow up to 3 companies and the Sunday workflow checks their career pages. Blank turns it off;
     # it also needs FIRECRAWL_API_KEY.
     secret: ${COMPANY_WATCH_SECRET:}
+  job-postings:
+    # Pages read from a link (each can spend a Firecrawl credit), per 10 minutes: by one client and by everyone.
+    read-limit:
+      per-client: 20
+      total: 200
+      window: 10m
   firecrawl:
     # Reads career pages built by JavaScript when the app's own download finds no text. Blank turns it off.
     api-key: ${FIRECRAWL_API_KEY:}

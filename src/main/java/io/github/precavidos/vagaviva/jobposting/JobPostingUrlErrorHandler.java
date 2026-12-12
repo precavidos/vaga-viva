@@ -49,6 +49,12 @@ class JobPostingUrlErrorHandler {
 				"Muitas páginas sendo lidas agora. Tente de novo em instantes ou cole o texto da vaga.");
 	}
 
+	@ExceptionHandler(TooManyRecentReadsException.class)
+	ProblemDetail tooManyRecentReads() {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS,
+				"Muitas páginas de vaga foram lidas em pouco tempo. Espere alguns minutos ou cole o texto da vaga.");
+	}
+
 	/**
 	 * Safety net for errors nobody expected: Spring would log them with their
 	 * message, which may hold the URL or the page, so only the class is logged.

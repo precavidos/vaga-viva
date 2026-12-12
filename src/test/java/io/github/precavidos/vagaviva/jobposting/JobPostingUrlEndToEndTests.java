@@ -29,7 +29,9 @@ import io.github.precavidos.vagaviva.TestcontainersConfiguration;
  * policy is loosened so the fetcher may reach a career page served on loopback.
  */
 @Import({ TestcontainersConfiguration.class, JobPostingUrlEndToEndTests.LoopbackFetcher.class })
-@SpringBootTest
+// High read limits: every request here comes from the same address.
+@SpringBootTest(properties = { "vagaviva.job-postings.read-limit.per-client=1000",
+		"vagaviva.job-postings.read-limit.total=1000" })
 @AutoConfigureMockMvc
 class JobPostingUrlEndToEndTests {
 

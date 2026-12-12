@@ -1,5 +1,6 @@
 package io.github.precavidos.vagaviva.jobposting;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -30,14 +31,19 @@ class JobPostingUrlController {
 
 	private final PageReadLimiter limiter;
 
-	JobPostingUrlController(JobPostingReader reader, JobPostingExtractor extractor, PageReadLimiter limiter) {
+	private final RecentReadLimiter rateLimiter;
+
+	JobPostingUrlController(JobPostingReader reader, JobPostingExtractor extractor, PageReadLimiter limiter,
+			RecentReadLimiter rateLimiter) {
 		this.reader = reader;
 		this.extractor = extractor;
 		this.limiter = limiter;
+		this.rateLimiter = rateLimiter;
 	}
 
 	@PostMapping("/extraction/from-url")
-	ExtractionResponse extractFromUrl(@Valid @RequestBody UrlExtractionRequest request) {
+	ExtractionResponse extractFromUrl(@Valid @RequestBody UrlExtractionRequest request, HttpServletRequest http) {
+		rateLimiter.check(http);
 		return ExtractionResponse
 			.from(limiter.call(() -> extractor.extract(reader.text(request.url()))));
 	}
@@ -47,7 +53,8 @@ class JobPostingUrlController {
 	 * plans from the text as if it had been pasted, so the clipping, the plan and the repository all use it.
 	 */
 	@PostMapping("/text-from-url")
-	PostingText textFromUrl(@Valid @RequestBody UrlExtractionRequest request) {
+	PostingText textFromUrl(@Valid @RequestBody UrlExtractionRequest request, HttpServletRequest http) {
+		rateLimiter.check(http);
 		return new PostingText(limiter.call(() -> reader.text(request.url())));
 	}
 
