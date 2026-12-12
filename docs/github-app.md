@@ -65,7 +65,7 @@ Sem essas três variáveis, a API sobe normalmente e o webhook responde 503. Com
 
 ## 4. Repositório-modelo
 
-Cada arquétipo tem o seu repositório-modelo, definido em `src/main/resources/archetypes/catalog.json` (hoje `precavidos/vaga-viva-template-java-spring` e `precavidos/vaga-viva-template-typescript-node`). Todo modelo precisa ser **público** e ter *Template repository* marcado em *Settings → General*. Eles seguem o contrato do ADR 0005.
+Cada arquétipo tem o seu repositório-modelo, definido em `src/main/resources/archetypes/catalog.json` (hoje `precavidos/vaga-viva-template-java-spring`, `precavidos/vaga-viva-template-typescript-node` e `precavidos/vaga-viva-template-python-fastapi`). Todo modelo precisa ser **público** e ter *Template repository* marcado em *Settings → General*. Eles seguem o contrato do ADR 0005.
 
 ## 5. Como o aluno usa
 
@@ -78,9 +78,6 @@ Enquanto o aluno entra e instala, o texto da vaga fica só no navegador dele (`s
 
 As variáveis do Render são `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` e, se o app não se chamar `vaga-viva` no GitHub, `GITHUB_APP_SLUG`.
 
-## O que ainda falta confirmar com o app real
+## Confirmado com o app real
 
-- Se o token do aluno consegue criar o repositório a partir de um modelo de outra conta (`precavidos`) quando o app está instalado só na conta do aluno.
-- Se a permissão "Repository creation" existe no formulário e é necessária.
-
-Se a criação falhar, o plano B do cronograma é criar o repositório na organização do projeto e convidar o aluno como colaborador.
+O token do aluno cria o repositório a partir de um modelo de outra conta (`precavidos`) com o app instalado só na conta do aluno. Foi assim no repositório de exemplo, criado em 24/11/2026 a partir de `precavidos/vaga-viva-template-java-spring`, e no piloto de 27 e 28/11, com as permissões listadas acima. O plano B (criar na organização do projeto e convidar o aluno) não foi necessário.

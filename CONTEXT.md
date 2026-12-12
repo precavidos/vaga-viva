@@ -150,7 +150,7 @@ _Evitar_: dashboard, relatório
 _No código_: `ClassroomDashboard`
 
 **Aluno travado**:
-Aluno que está há tempo demais na mesma missão sem progresso; o limite ainda não foi definido.
+Aluno que está há tempo demais na mesma missão sem progresso; o limite padrão é 3 dias (`vagaviva.classroom.stuck-after`).
 _Evitar_: aluno parado, aluno atrasado
 _No código_: `StuckStudent`
 
